@@ -634,6 +634,31 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
   .lede p { font-size: 1.12rem; }
 }
 
+/* ---------- the homepage on one screen ----------
+   About over Contact, and the footer drawn in at the bottom of the window. The type keeps the
+   site's size; only when the window is too short or too narrow to hold the page does the root
+   size step down (never under 12 px), taking everything with it: 1rem is the smaller of 1/50 of
+   the height and 1/66 of the width. Where { } sit in a row under the menu (touch screens) the
+   page is that much taller, so the height is cut into 53. Below 900 px wide the page scrolls. */
+@media (min-width: 900px) {
+  html:has(> .home-d) { font-size: clamp(12px, min(100vh / 50, 100vw / 66), 16px); }
+  .home-d { min-height: 100vh; display: flex; flex-direction: column; font-size: 1.125rem; }
+  .home-d .top { width: 100%; }
+  .home-d main { flex: 1; padding-bottom: 1.6rem; }
+  .home-d .d-sec { padding-top: 3.2rem; }
+  .home-d .d-sec + .d-sec { padding-top: 2.4rem; }
+  .home-d .lede p:last-child { margin-bottom: 0; }
+  .home-d .d-row { padding: .66rem 0; }
+  :root:not([data-home="diptych"]) .home-d .foot { margin-top: 0; }
+  :root:not([data-home="diptych"]) .home-d .foot .wrap { flex-wrap: nowrap; align-items: center; padding-block: .6rem .7rem; }
+  :root:not([data-home="diptych"]) .home-d .foot .meta { line-height: 1.75; }
+  .home-d .sign-off { display: flex; flex-direction: row-reverse; align-items: center; gap: 1.6rem; }
+  .home-d .foot .couplet { margin: 0; font-size: 1rem; line-height: 1.9; }
+}
+@media (min-width: 900px) and (hover: none) {
+  html:has(> .home-d) { font-size: clamp(12px, min(100vh / 53, 100vw / 66), 16px); }
+}
+
 /* ---------- the CV with less scrolling (cv.js) ----------
    An entry shows its headline; its bullets, roles and projects (.d-more) open on a click. From
    900 px wide the sections are listed down the left (.cv-index) and one shows at a time. cv.js
