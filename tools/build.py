@@ -1088,7 +1088,7 @@ def linkedin_section(cv):
 
 
 # ─────────────────────────────────────────────────────────── page parts ──
-CSS_V = 16
+CSS_V = 17
 # the menu, in order; { } (pager.js) steps through the same pages with Home in front
 NAV = [("cv.html", "CV"), ("science.html", "Science"), ("history.html", "History"), ("about.html", "About")]
 INTRO = ("I design therapeutic peptides with KumarLab, work on computational protein design at Imperial College London, "
@@ -1294,9 +1294,6 @@ def build_diptych(cv):
 # ─────────────────────────────────────────────────────── text-first pages ──
 # The homepage, the CV and "the long way round" share one layout: a label on the left and rows on the
 # right (style.css .d-sec / .d-row). Everything below reads cv.json, so a save in admin.html updates it.
-DOORS = [("cv.html", "Committee", "The two-minute version.", "Who I am, what I&rsquo;ve done, the CV."),
-         ("science.html", "Scientist or PI", "The work.", "Five projects, the paper, its numbers, and what they don&rsquo;t show yet."),
-         ("curious.html", "Just curious", "The long way round.", "The intros, the old homepages, and the characters.")]
 NOW_MONTH = None   # (year, month) of meta.asOf, set in main()
 
 
@@ -1354,39 +1351,6 @@ def pub_row(g, p):
     return d_row(when, f'{title} <span class="grey">{to_html(p["authors"])}. {venue}</span>')
 
 
-def now_rows(cv):
-    out = []
-    for g, e in entries(cv, "research"):
-        if "Present" in (e.get("dates") or ""):
-            when = site_dates(e["dates"]).replace("Present", "now")
-            mm = re.search(r"\.\s+((?:PI|Mentor|Supervisor)s?:.+|Dr\. .+)$", e["heading"])
-            org = e.get("org") or (mm.group(1) if mm else "")
-            who = f' <span class="grey">{to_html(org, strip_bold=True)}</span>' if org else ""
-            out.append(d_row(when, f"<b>{short_title(e)}.</b>{who}"))
-    return out
-
-
-def li_rows(cv, n=3):
-    li = cv.get("site", {}).get("linkedin") or {}
-    posts = [p for p in li.get("posts", []) if str(p.get("id", "")).isdigit()]
-    if not posts:
-        return []
-    cache = {}
-    path = os.path.join(ROOT, "data", "linkedin.json")
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            cache = json.load(f).get("posts", {})
-    posts.sort(key=lambda p: int(p["id"]), reverse=True)
-    out = []
-    for p in posts[:n]:
-        text = " ".join((p.get("text") or cache.get(p["id"], {}).get("text") or "").split())
-        first = re.split(r"(?<=[.!?])\s+", text, maxsplit=1)[0] if text else "A post on LinkedIn"
-        if len(first) > 150:
-            first = first[:147].rsplit(" ", 1)[0] + "…"
-        out.append(d_row(li_date(p["id"]), f'{html.escape(first)} <span class="go">LinkedIn &nearr;</span>', html.escape(li_href(p))))
-    return out
-
-
 NOW_JS = """<script>
 /* "where it's currently …": New Jersey time, kept current */
 (function () {
@@ -1399,7 +1363,7 @@ NOW_JS = """<script>
 
 
 def build_index(cv):
-    """index.html: the homepage. Text first; three ways in; what's happening now; elsewhere; contact."""
+    """index.html: the homepage. About and contact, on one screen (style.css, "the homepage on one screen")."""
     m = cv["meta"]
     esc = html.escape
     email = esc(m.get("email", ""))
@@ -1408,17 +1372,12 @@ def build_index(cv):
   <p>{INTRO}</p>
   <p>I&rsquo;m based in New Jersey, where it&rsquo;s currently <span class="now-time">daytime somewhere</span>.</p>
 </div>'''
-    doors = rows([d_row(f"[{who}]", f"<b>{lead}</b> <span class=\"grey\">{rest}</span>", href) for href, who, lead, rest in DOORS])
-    pubs = rows([pub_row(g, p) for g, p in published(cv) if g.get("status") == "published"])
-    now = rows(now_rows(cv))
-    li = li_rows(cv)
     contact = rows([d_row("Email", f"<b>{email}</b>", f"mailto:{email}"),
                     d_row("LinkedIn", "<b>kabir-singh-ji</b>", esc(m.get("linkedin", ""))),
                     d_row("ORCID", "<b>0009-0002-5159-5879</b>", ORCID),
                     d_row("Scholar", "<b>Google Scholar</b>", SCHOLAR),
                     d_row("CV", "<b>Download, PDF</b>", "cv/cv.pdf")])
-    body = (d_sec("About", about) + d_sec("Who&rsquo;s visiting?", doors) + d_sec("Published", pubs)
-            + d_sec("Now", now) + (d_sec("Elsewhere", rows(li)) if li else "") + d_sec("Contact", contact))
+    body = d_sec("About", about) + d_sec("Contact", contact)
     return f'''<!DOCTYPE html>
 <!-- GENERATED from data/cv.json by tools/build.py. Edit through admin.html; changes made here are overwritten on the next build. -->
 <html lang="en">
@@ -1573,6 +1532,8 @@ def build_cv(cv):
     pdata = protein_data(cv)
     protein_html = protein_section(pdata) if pdata else ""
     protein_js = '\n<script src="protein.js?v=1" defer></script>' if pdata else ""
+    # cv.js folds each entry to its headline and, on a laptop or desktop, shows one section at a time
+    cv_js = '\n<script src="cv.js?v=1" defer></script>'
     head = f'''<section class="wrap d-head" aria-labelledby="cv-h">
   <img class="photo" src="photo-arch.webp" alt="Portrait of Kabir Singh in a khaki turban and dark suit" width="716" height="895">
   <div>
@@ -1588,12 +1549,12 @@ def build_cv(cv):
 <!-- GENERATED from data/cv.json by tools/build.py. Edit through admin.html; changes made here are overwritten on the next build. -->
 <html lang="en">
 <head>
-{page_head("CV — Kabir Singh", "cv.html", "Kabir Singh's CV: the threads since 2023, every entry, and the PDF.", extra=protein_js)}
+{page_head("CV — Kabir Singh", "cv.html", "Kabir Singh's CV: the threads since 2023, every entry, and the PDF.", extra=protein_js + cv_js)}
 </head>
 <body class="cv-page">
 {site_header("cv.html")}
 <main>
-{head}{d_sec("Since 2023", gantt(cv))}{cv_sections(amp_cv(cv))}{protein}</main>
+{head}{d_sec("Since 2023", gantt(cv), "timeline")}{cv_sections(amp_cv(cv))}{protein}</main>
 
 {site_footer(m)}
 </body>

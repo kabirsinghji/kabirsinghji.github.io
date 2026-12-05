@@ -634,6 +634,69 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
   .lede p { font-size: 1.12rem; }
 }
 
+/* ---------- the homepage on one screen ----------
+   About over Contact, and the footer drawn in at the bottom of the window. The type keeps the
+   site's size; only when the window is too short or too narrow to hold the page does the root
+   size step down (never under 12 px), taking everything with it: 1rem is the smaller of 1/50 of
+   the height and 1/66 of the width. Where { } sit in a row under the menu (touch screens) the
+   page is that much taller, so the height is cut into 53. Below 900 px wide the page scrolls. */
+@media (min-width: 900px) {
+  html:has(> .home-d) { font-size: clamp(12px, min(100vh / 50, 100vw / 66), 16px); }
+  .home-d { min-height: 100vh; display: flex; flex-direction: column; font-size: 1.125rem; }
+  .home-d .top { width: 100%; }
+  .home-d main { flex: 1; padding-bottom: 1.6rem; }
+  .home-d .d-sec { padding-top: 3.2rem; }
+  .home-d .d-sec + .d-sec { padding-top: 2.4rem; }
+  .home-d .lede p:last-child { margin-bottom: 0; }
+  .home-d .d-row { padding: .66rem 0; }
+  :root:not([data-home="diptych"]) .home-d .foot { margin-top: 0; }
+  :root:not([data-home="diptych"]) .home-d .foot .wrap { flex-wrap: nowrap; align-items: center; padding-block: .6rem .7rem; }
+  :root:not([data-home="diptych"]) .home-d .foot .meta { line-height: 1.75; }
+  .home-d .sign-off { display: flex; flex-direction: row-reverse; align-items: center; gap: 1.6rem; }
+  .home-d .foot .couplet { margin: 0; font-size: 1rem; line-height: 1.9; }
+}
+@media (min-width: 900px) and (hover: none) {
+  html:has(> .home-d) { font-size: clamp(12px, min(100vh / 53, 100vw / 66), 16px); }
+}
+
+/* ---------- the CV with less scrolling (cv.js) ----------
+   An entry shows its headline; its bullets, roles and projects (.d-more) open on a click. From
+   900 px wide the sections are listed down the left (.cv-index) and one shows at a time. cv.js
+   builds both, so with scripts off, and in print, the page is the whole CV. */
+.cv-page .d-row.has-more > .what { position: relative; padding-right: 2.6rem; cursor: pointer; }
+.cv-page .d-more { cursor: auto; }
+.d-toggle { position: absolute; top: -.3rem; right: 0; width: 2.4rem; height: 2.4rem; padding: 0; border: 0; border-radius: 50%; background: none;
+  font-family: var(--mono); font-size: 1.05rem; line-height: 1; color: var(--soft); cursor: pointer; }
+.d-row.has-more:hover .d-toggle, .d-toggle:hover { color: var(--ink); }
+.d-toggle:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.d-open-all { margin-left: .4rem; padding: 0; border: 0; background: none; font-family: var(--mono); font-size: .76rem; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.d-open-all:hover { color: var(--ink); }
+.cv-index { display: none; }
+@media screen and (min-width: 900px) {
+  .cv-tabbed { max-width: var(--w); margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 2.5rem) 0; display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0 3rem; align-items: start; }
+  .cv-index { display: block; position: sticky; top: 1.5rem; }
+  .cv-index ul { list-style: none; margin: 0; padding: 0; }
+  .cv-index a { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; padding: .42rem .7rem; border-left: 2px solid var(--rule);
+    font-family: var(--mono); font-size: .82rem; line-height: 1.3; color: var(--soft); text-decoration: none; }
+  .cv-index a:hover { color: var(--ink); }
+  .cv-index a[aria-current="true"] { color: var(--ink); border-left-color: var(--ink); font-weight: 600; }
+  .cv-index .n { font-size: .7rem; font-weight: 400; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .cv-panels > section { display: none; max-width: none; margin: 0; padding: 0; }
+  .cv-panels > section.is-on { display: block; }
+  .cv-panels > .d-sec > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* the list names it */
+  .cv-panels > section > .wrap { padding-inline: 0; }
+  .cv-panels .sec { padding-top: 0; }
+}
+@media screen and (min-width: 1100px) {
+  .cv-page .d-head { padding-top: 2.4rem; }
+  .cv-page .d-row { padding: .6rem 0; }
+  .cv-page .d-row .what ul { margin-top: .2rem; }
+}
+@media print {
+  .d-toggle, .d-open-all { display: none !important; }
+  .cv-page .d-more { display: block !important; content-visibility: visible !important; }
+}
+
 /* ---------- the CV's threads since 2023 (tools/build.py gantt) ---------- */
 .gantt { margin-top: .4rem; }
 .gantt-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 0 0 1.2rem; padding: 0; list-style: none; font-family: var(--mono); font-size: .74rem; color: var(--soft); }
