@@ -634,29 +634,56 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
   .lede p { font-size: 1.12rem; }
 }
 
-/* ---------- the homepage on one screen ----------
-   About over Contact, and the footer drawn in at the bottom of the window. The type keeps the
-   site's size; only when the window is too short or too narrow to hold the page does the root
-   size step down (never under 12 px), taking everything with it: 1rem is the smaller of 1/50 of
-   the height and 1/66 of the width. Where { } sit in a row under the menu (touch screens) the
-   page is that much taller, so the height is cut into 53. Below 900 px wide the page scrolls. */
-@media (min-width: 900px) {
-  html:has(> .home-d) { font-size: clamp(12px, min(100vh / 50, 100vw / 66), 16px); }
-  .home-d { min-height: 100vh; display: flex; flex-direction: column; font-size: 1.125rem; }
-  .home-d .top { width: 100%; }
-  .home-d main { flex: 1; padding-bottom: 1.6rem; }
-  .home-d .d-sec { padding-top: 3.2rem; }
-  .home-d .d-sec + .d-sec { padding-top: 2.4rem; }
-  .home-d .lede p:last-child { margin-bottom: 0; }
-  .home-d .d-row { padding: .66rem 0; }
+/* ---------- the homepage: one screen, one paragraph that opens ----------
+   From 1100 px wide the page is exactly the window: the name stands large on the line (below, "the
+   line"), the Gurmukhi hangs from it, the paragraph sits lower left with how to reach me beside it,
+   and the footer is drawn in at the bottom. A highlighted phrase opens the rest of its sentence in
+   place (open.js), which then refits the type so the paragraph still fits; at its smallest the
+   paragraph scrolls. Narrower than 1100 px the page scrolls as usual. */
+.para { font-size: 1.32rem; line-height: 1.45; letter-spacing: -.008em; text-wrap: pretty; }
+.para a:not(.o) { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); text-decoration-thickness: 1px; }
+.para a:not(.o):hover { color: var(--soft); }
+.para .now-time { font-size: .76em; letter-spacing: 0; white-space: nowrap; }
+/* a phrase that opens is highlighted; open, it keeps an underline of the same colour and what it says is washed in it */
+.o { padding: 0 .1em; margin: 0 -.1em; border-radius: .1em; background: var(--hl); color: inherit; text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; }
+.o:hover { background: color-mix(in srgb, var(--hl) 80%, var(--ink)); }
+.o[aria-expanded="true"] { background: none; box-shadow: inset 0 -.16em 0 var(--hl); }
+.m { padding: .1em 0; font-size: .8em; background: color-mix(in srgb, var(--hl) 38%, var(--bg)); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.m[hidden] { display: none; }
+/* on a dark page the highlighter is the colour of the words instead */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .o { background: none; color: var(--hl); box-shadow: inset 0 -.07em 0 var(--hl); }
+  :root:not([data-theme="light"]) .o:hover { color: color-mix(in srgb, var(--hl) 70%, #fff); }
+  :root:not([data-theme="light"]) .o[aria-expanded="true"] { color: inherit; }
+  :root:not([data-theme="light"]) .m { background: color-mix(in srgb, var(--hl) 14%, var(--bg)); }
+}
+:root[data-theme="dark"] .o { background: none; color: var(--hl); box-shadow: inset 0 -.07em 0 var(--hl); }
+:root[data-theme="dark"] .o:hover { color: color-mix(in srgb, var(--hl) 70%, #fff); }
+:root[data-theme="dark"] .o[aria-expanded="true"] { color: inherit; }
+:root[data-theme="dark"] .m { background: color-mix(in srgb, var(--hl) 14%, var(--bg)); }
+.reach { font-family: var(--mono); font-size: .8rem; line-height: 1.5; }
+.reach p { margin: 0 0 .45rem; }
+.reach a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); text-underline-offset: 4px; }
+.reach a:hover { color: var(--soft); }
+.reach .links { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; }
+.reach .pa { margin-left: .4rem; font-family: var(--pa); font-size: 1rem; }
+.reach .how { display: flex; align-items: center; gap: .5rem; margin-top: 1.4rem; color: var(--soft); }
+.reach .swatch { flex: none; width: 1.5rem; height: .8rem; border-radius: .1em; background: var(--hl); }
+.home-d { --pad: clamp(1.2rem, 3.5vw, 3.4rem); }
+.home-main { padding: 0 var(--pad) 2.4rem; }
+.sheet { max-width: 46rem; }
+.home-main .reach { margin-top: 1.8rem; }
+@media (min-width: 1100px) {
+  html:has(> .home-d) { font-size: clamp(12.5px, 1.8vh, 16px); }
+  .home-d { --L: min(7vw, 15vh); --P: calc(var(--L) * 1.1); --t: calc(var(--P) * .066); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .home-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 41.5% minmax(0, 1fr); padding-bottom: 0; }
+  .sheet { max-width: none; min-height: 0; margin: calc(var(--t) + 1.8rem) 2.4rem 1.2rem 0; overflow-y: auto; scrollbar-width: thin; }
+  .home-main .reach { margin-top: 0; padding-top: calc(var(--t) + var(--P) * 1.05 + 1.6rem); }
   :root:not([data-home="diptych"]) .home-d .foot { margin-top: 0; }
-  :root:not([data-home="diptych"]) .home-d .foot .wrap { flex-wrap: nowrap; align-items: center; padding-block: .6rem .7rem; }
+  :root:not([data-home="diptych"]) .home-d .foot .wrap { flex-wrap: nowrap; align-items: center; max-width: none; padding: .6rem var(--pad) .7rem; }
   :root:not([data-home="diptych"]) .home-d .foot .meta { line-height: 1.75; }
   .home-d .sign-off { display: flex; flex-direction: row-reverse; align-items: center; gap: 1.6rem; }
   .home-d .foot .couplet { margin: 0; font-size: 1rem; line-height: 1.9; }
-}
-@media (min-width: 900px) and (hover: none) {
-  html:has(> .home-d) { font-size: clamp(12px, min(100vh / 53, 100vw / 66), 16px); }
 }
 
 /* ---------- the CV with less scrolling (cv.js) ----------
@@ -896,3 +923,97 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) { .flow * { transition: none !important; } }
 .flow figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1.4rem; margin-top: 2rem; padding-top: .6rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .72rem; line-height: 1.6; color: var(--soft); }
+
+/* ---------- the line: the header of every page ----------
+   The name and the menu stand on a rule as wide as the window, and the Gurmukhi name hangs from it.
+   A word is a box of no height; a bottom margin of .375em (half of IBM Plex Mono's ascent less its
+   descent) puts its baseline on the rule. Noto Serif Gurmukhi's headline lies .622em above its
+   baseline, so a box of no height .333em below the rule's upper edge lays that headline over the
+   rule. The menu's links are the ones the site has always had. The archived homepages
+   (html[data-home]) keep their own headers. */
+:root { --t: 3px; --pad: clamp(1rem, 4vw, 2.5rem); }
+:root:not([data-home]) .top { position: relative; align-items: flex-end; gap: 0 2rem; min-height: 5rem; margin-bottom: calc(var(--t) + .8rem); padding-block: 0; }
+/* the rule: its shadow carries it to both edges of the window without making the page any wider */
+:root:not([data-home]) .top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--t); background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+:root:not([data-home]) .brand, :root:not([data-home]) .nav a { display: block; margin-bottom: .375em; line-height: 0; white-space: nowrap; }
+:root:not([data-home]) .brand { margin-left: 7.2rem; font-size: 1.05rem; font-weight: 600; letter-spacing: -.03em; }   /* clear of the Gurmukhi's raised strokes */
+:root:not([data-home]) .brand .pa { position: absolute; left: var(--pad); top: calc(100% + .333em); margin: 0; font-size: 1.35rem; font-weight: 400; letter-spacing: 0; line-height: 0; color: var(--ink); }
+:root:not([data-home]) .nav { align-items: flex-end; }
+:root:not([data-home]) .top .theme-toggle { position: static; margin: 0 -.4rem .15rem 0; }
+:root:not([data-home]) .top .theme-toggle + .theme-toggle { margin-left: -1rem; }
+@media (max-width: 760px) {   /* the name above, the menu on the line, the Gurmukhi hanging at the right */
+  :root:not([data-home]) .top { min-height: 0; margin-bottom: calc(var(--t) + 1.7rem); padding-top: 2.5rem; row-gap: 2rem; }
+  :root:not([data-home]) .brand { flex-basis: 100%; margin-left: 0; }
+  :root:not([data-home]) .nav { flex-basis: 100%; }
+  :root:not([data-home]) .brand .pa { left: auto; right: var(--pad); }
+  :root:not([data-home]) .top .theme-toggle { margin-left: auto; }
+  :root:not([data-home]) .top .theme-toggle + .theme-toggle { margin-left: -.6rem; }
+}
+/* on the homepage the name is the large word on the line */
+@media (min-width: 1100px) {
+  :root:not([data-home]) .home-d .top { flex: 0 0 31vh; width: 100%; max-width: none; min-height: 0; margin-bottom: 0; padding-inline: var(--pad); }
+  :root:not([data-home]) .home-d .brand { margin-left: 0; font-size: var(--L); letter-spacing: -.055em; }
+  :root:not([data-home]) .home-d .brand .pa { left: calc(var(--pad) + (100% - 2 * var(--pad)) * .415); font-size: var(--P); }
+  :root:not([data-home]) .home-d .nav { gap: 0 1.4vw; font-size: clamp(.8rem, 1.15vw, 1.05rem); }
+}
+@media (max-width: 1099px) {
+  .home-d { --t: 4px; }
+  :root:not([data-home]) .home-d .top { max-width: none; min-height: 0; margin-bottom: calc(var(--t) + 10.6vw * 1.1 + 1.4rem); padding: 2.2rem var(--pad) 0; row-gap: calc(9.2vw * .8 + 1rem); }
+  :root:not([data-home]) .home-d .nav { order: -1; flex-basis: 100%; }
+  :root:not([data-home]) .home-d .brand { flex-basis: 100%; margin-left: 0; font-size: 9.2vw; letter-spacing: -.055em; }
+  :root:not([data-home]) .home-d .brand .pa { left: auto; right: var(--pad); font-size: 10.6vw; }
+  :root:not([data-home]) .home-d .nav > .theme-toggle:first-of-type { margin-left: auto; }
+}
+@media (min-width: 701px) and (max-width: 1099px) { .home-d { --pad: 3rem; } }   /* clear of the { } at the window's edges */
+/* where the { } sit in a row under the header (touch screens, narrow windows), that row stays clear of the hanging name */
+@media (hover: none), (max-width: 700px) { :root:not([data-home]) .top { margin-bottom: calc(var(--t) + 1.9rem); } }
+@media (min-width: 1100px) { :root:not([data-home]) .home-d .pager-row { order: 1; width: 100%; max-width: none; margin: 0; padding-inline: var(--pad); } .home-d .foot { order: 2; } }
+@media print { :root:not([data-home]) .top::after { box-shadow: none; clip-path: none; } }
+
+/* ---------- colours a visitor picks (theme.js) ----------
+   The highlighter is blue, green or purple, or a colour of their own. Their own page and text colours
+   replace --bg and --ink, and everything between the two is mixed from them. */
+:root { --hl-l: #C9D5FF; --hl-d: #9DB0FF; --hl: var(--hl-l); }
+:root[data-hl="green"] { --hl-l: #BFE5C4; --hl-d: #8FD6A3; }
+:root[data-hl="purple"] { --hl-l: #DCCDF7; --hl-d: #C8ACF5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl: var(--hl-d); } }
+:root[data-theme="dark"] { --hl: var(--hl-d); }
+:root[data-palette] {
+  --surface: color-mix(in srgb, var(--ink) 4%, var(--bg)); --soft: color-mix(in srgb, var(--ink) 74%, var(--bg)); --faint: color-mix(in srgb, var(--ink) 52%, var(--bg));
+  --rule: color-mix(in srgb, var(--ink) 18%, var(--bg)); --grid: color-mix(in srgb, var(--ink) 6%, transparent);
+  --sky: var(--ink); --sky-t: color-mix(in srgb, var(--ink) 12%, var(--bg)); --gold: var(--accent, var(--ink)); --gold-t: color-mix(in srgb, var(--ink) 12%, var(--bg));
+}
+.colours { position: absolute; z-index: 40; top: calc(100% + var(--t) + .6rem); right: var(--pad); width: 17rem; padding: .9rem 1rem 1rem; border: 1px solid var(--ink); border-radius: 6px; background: var(--bg);
+  font-family: var(--mono); font-size: .74rem; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--ink); }
+.colours[hidden] { display: none; }
+.colours p { margin: .9rem 0 .4rem; color: var(--soft); }
+.colours p:first-child { margin-top: 0; }
+.colours .row { display: flex; flex-wrap: wrap; gap: .35rem; }
+.colours button { padding: .3rem .6rem; border: 1px solid var(--rule); border-radius: 4px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.colours button:hover, .colours button[aria-pressed="true"] { border-color: var(--ink); }
+.colours .dot { width: 1.8rem; height: 1.8rem; padding: 0; border-radius: 50%; }
+.colours label { display: grid; grid-template-columns: minmax(0, 1fr) 2.2rem 5.4rem; align-items: center; gap: .4rem; margin-top: .35rem; }
+.colours input { height: 1.7rem; border: 1px solid var(--rule); border-radius: 4px; background: none; color: var(--ink); font: inherit; }
+.colours input[type="color"] { width: 100%; padding: 1px; cursor: pointer; }
+.colours input[type="text"] { width: 100%; padding: 0 .4rem; }
+
+/* ---------- the index (site-index.html): every name, place and method, and the section it leads to ---------- */
+.ix { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.6rem 3rem; align-items: start; padding-top: 1rem; }
+.ix-find { position: sticky; top: 1.2rem; font-family: var(--mono); font-size: .76rem; color: var(--soft); }
+.ix-find input { display: block; width: 100%; margin-top: .2rem; padding: .25rem 0; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font-family: var(--read); font-size: 1.05rem; }
+.ix-find input::placeholder { color: var(--faint); font-style: italic; }
+.ix-find input:focus { outline: 0; border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
+.ix-find p { margin: .6rem 0 0; }
+.ix-list { columns: 13rem; column-gap: 2.2rem; }
+.e { margin: 0; padding: .1rem 0 .1rem 1.1rem; text-indent: -1.1rem; font-size: 1.02rem; line-height: 1.32; break-inside: avoid; }
+.e.first { margin-top: .55rem; }
+.e.first::first-letter { color: var(--gold); font-weight: 600; }
+.e:first-child { margin-top: 0; }
+.e[hidden] { display: none; }
+.e a { color: var(--ink); text-decoration: none; }
+.e a:hover { color: var(--gold); text-decoration: underline; }
+.e .loc { margin-left: .15rem; font-family: var(--mono); font-size: .64rem; color: var(--faint); white-space: nowrap; }
+.e .sub { display: block; padding-left: 1.1rem; }
+.e i { color: var(--gold); }
+.e .plain { font-family: var(--mono); font-size: .7rem; color: var(--soft); }
+@media (max-width: 760px) { .ix { grid-template-columns: 1fr; } .ix-find { position: static; } .ix-list { columns: 1; } .e { font-size: 1.08rem; padding-block: .22rem; } }
