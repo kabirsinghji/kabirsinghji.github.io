@@ -1088,7 +1088,7 @@ def linkedin_section(cv):
 
 
 # ─────────────────────────────────────────────────────────── page parts ──
-CSS_V = 22
+CSS_V = 23
 # the menu, in order; { } (pager.js) steps through the same pages with Home in front
 NAV = [("cv.html", "CV"), ("science.html", "Science"), ("history.html", "History"), ("about.html", "About")]
 INDEX = ("site-index.html", "Index")   # last in the site's menu; the archived homepages keep the four above
@@ -1402,7 +1402,7 @@ def build_index(cv):
 <head>
 {page_head("Kabir Singh", "", "Kabir Singh — aspiring physician-scientist, Mathematical Biology at NJIT. Computational peptide design, MAPK/ERK pathway modelling, the history of medicine, and early modern Sikh history.", top=f'''
 <script src="arrival.js?v={ARRIVAL_JS_V}"></script>''', extra='''
-<script src="open.js?v=1" defer></script>
+<script src="open.js?v=2" defer></script>
 <noscript><style>.m[hidden] { display: inline; }</style></noscript>''')}
 <script type="application/ld+json">
 {{

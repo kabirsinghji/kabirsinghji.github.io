@@ -635,11 +635,11 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 }
 
 /* ---------- the homepage: one screen, one paragraph that opens ----------
-   From 1100 px wide the page is exactly the window: the name stands large on the line (below, "the
+   From 960 px wide the page is exactly the window: the name stands large on the line (below, "the
    line"), the Gurmukhi hangs from it, the paragraph sits lower left with how to reach me beside it,
    and the footer is drawn in at the bottom. A highlighted phrase opens the rest of its sentence in
    place (open.js), which then refits the type so the paragraph still fits; at its smallest the
-   paragraph scrolls. Narrower than 1100 px the page scrolls as usual. */
+   paragraph scrolls. Narrower than 960 px the page scrolls as usual. */
 .para { font-size: 1.32rem; line-height: 1.45; letter-spacing: -.008em; text-wrap: pretty; }
 .para a:not(.o) { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); text-decoration-thickness: 1px; }
 .para a:not(.o):hover { color: var(--soft); }
@@ -673,9 +673,9 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 .home-main { padding: 0 var(--pad) 2.4rem; }
 .sheet { max-width: 46rem; }
 .home-main .reach { margin-top: 1.8rem; }
-@media (min-width: 1100px) {
+@media (min-width: 960px) {
   html:has(> .home-d) { font-size: clamp(12.5px, 1.8vh, 16px); }
-  .home-d { --L: min(7vw, 15vh); --P: calc(var(--L) * 1.1); --t: calc(var(--P) * .067); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .home-d { --L: min(7vw, 15vh); --P: calc(var(--L) * 1.1); --t: calc(var(--P) * .067); height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
   .home-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 40% minmax(0, 1fr); padding-bottom: 0; }
   .sheet { max-width: none; min-height: 0; margin: calc(var(--t) + 1.8rem) 2.4rem 1.2rem 0; overflow-y: auto; scrollbar-width: thin; }
   .home-main .reach { margin-top: 0; padding-top: calc(var(--t) + var(--P) * 1.05 + 1.6rem); }
@@ -950,6 +950,7 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 :root:not([data-home]) .nav a { font-weight: 500; letter-spacing: -.03em; text-decoration: none; }
 :root:not([data-home]) .nav a:hover, :root:not([data-home]) .brand:hover { color: var(--gold); }
 :root:not([data-home]) .nav a[aria-current="page"] { font-size: var(--big); font-weight: 600; letter-spacing: -.055em; }
+:root:not([data-home]) .about-photo { margin-top: 3.2rem; }   /* the portrait opens the page: clear of the line and the hanging name */
 :root:not([data-home]) .top .theme-toggle { position: static; margin: 0 -.4rem .15rem 0; }
 :root:not([data-home]) .nav > .theme-toggle:first-of-type { margin-left: auto; }
 :root:not([data-home]) .top .theme-toggle + .theme-toggle { margin-left: -1rem; }
@@ -960,28 +961,29 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
   :root:not([data-home]) .nav { flex-basis: 100%; gap: calc(var(--big) * .9 + .7rem) clamp(.5rem, 2.6vw, 1rem); font-size: clamp(.78rem, 3.6vw, .9rem); }
   :root:not([data-home]) .nav a[aria-current="page"] { order: 2; flex: 0 0 100%; }
   :root:not([data-home]) .brand .pa { left: auto; right: var(--pad); font-size: 1.6rem; }
+  :root:not([data-home]) .about-photo { margin-top: 2.6rem; }
   :root:not([data-home]) .top .theme-toggle + .theme-toggle { margin-left: -.6rem; }
 }
 /* on the homepage the name is the large word on the line */
-@media (min-width: 1100px) {
+@media (min-width: 960px) {
   :root:not([data-home]) .home-d .top { flex: 0 0 31vh; width: 100%; max-width: none; min-height: 0; margin-bottom: 0; padding-inline: var(--pad); }
   :root:not([data-home]) .home-d .brand { margin-left: 0; font-size: var(--L); letter-spacing: -.055em; }
   :root:not([data-home]) .home-d .brand .pa { left: calc(var(--pad) + (100% - 2 * var(--pad)) * .4); font-size: var(--P); }
   /* the menu keeps to the right of ਘ's open top, so that every word has line to stand on */
-  :root:not([data-home]) .home-d .nav { flex: 0 1 auto; margin-left: auto; gap: 0 1vw; font-size: clamp(.8rem, 1.05vw, 1.05rem); }
+  :root:not([data-home]) .home-d .nav { flex: 0 1 auto; margin-left: auto; gap: 0 1vw; font-size: min(1.05vw, 1.05rem); }
   :root:not([data-home]) .home-d .nav > .theme-toggle:first-of-type { margin-left: .2vw; }
 }
-@media (max-width: 1099px) {
+@media (max-width: 959px) {
   .home-d { --t: 4px; }
   :root:not([data-home]) .home-d .top { max-width: none; min-height: 0; margin-bottom: calc(var(--t) + 10.6vw * 1.1 + 1.4rem); padding: 2.2rem var(--pad) 0; row-gap: calc(9.2vw * .8 + 1rem); }
   :root:not([data-home]) .home-d .nav { order: -1; flex-basis: 100%; gap: 0 clamp(.5rem, 2.6vw, 1rem); font-size: clamp(.78rem, 3.6vw, .9rem); }
   :root:not([data-home]) .home-d .brand { flex-basis: 100%; margin-left: 0; font-size: 9.2vw; letter-spacing: -.055em; }
   :root:not([data-home]) .home-d .brand .pa { left: auto; right: var(--pad); font-size: 10.6vw; }
 }
-@media (min-width: 701px) and (max-width: 1099px) { .home-d { --pad: 3rem; } }   /* clear of the { } at the window's edges */
+@media (min-width: 701px) and (max-width: 959px) { .home-d { --pad: 3rem; } }   /* clear of the { } at the window's edges */
 /* where the { } sit in a row under the header (touch screens, narrow windows), that row stays clear of the hanging name */
 @media (hover: none), (max-width: 700px) { :root:not([data-home]) .top { margin-bottom: calc(var(--t) + 1.9rem); } }
-@media (min-width: 1100px) { :root:not([data-home]) .home-d .pager-row { order: 1; width: 100%; max-width: none; margin: 0; padding-inline: var(--pad); } .home-d .foot { order: 2; } }
+@media (min-width: 960px) { :root:not([data-home]) .home-d .pager-row { order: 1; width: 100%; max-width: none; margin: 0; padding-inline: var(--pad); } .home-d .foot { order: 2; } }
 @media print { :root:not([data-home]) .top::after { box-shadow: none; clip-path: none; } }
 
 /* ---------- from page to page ----------
