@@ -1088,16 +1088,17 @@ def linkedin_section(cv):
 
 
 # ─────────────────────────────────────────────────────────── page parts ──
-CSS_V = 19
+CSS_V = 20
 # the menu, in order; { } (pager.js) steps through the same pages with Home in front
 NAV = [("cv.html", "CV"), ("science.html", "Science"), ("history.html", "History"), ("about.html", "About")]
+INDEX = ("site-index.html", "Index")   # last in the site's menu; the archived homepages keep the four above
 INTRO = ("I design therapeutic peptides with KumarLab, work on computational protein design at Imperial College London, "
          "and build mathematical models of systems too messy to measure directly at NJIT. As an Emerging Scholars Research "
          "Fellow at the Harvard Sikh Center, I study how the early Khalsa came to speak for the Sikh panth.")
 
 
 def site_header(current=None):
-    links = "".join('\n    <a href="{}"{}>{}</a>'.format(h, ' aria-current="page"' if h == current else "", n) for h, n in NAV)
+    links = "".join('\n    <a href="{}"{}>{}</a>'.format(h, ' aria-current="page"' if h == current else "", n) for h, n in NAV + [INDEX])
     return f'''<header class="wrap top">
   <a class="brand" href="./">Kabir Singh<span class="pa" lang="pa">ਕਬੀਰ ਸਿੰਘ</span></a>
   <nav class="nav" aria-label="Site">{links}
@@ -1391,7 +1392,7 @@ def build_index(cv):
   <div class="reach">
     <p><a href="mailto:{email}">{email}</a></p>
     <p class="links"><a href="cv/cv.pdf">CV, PDF</a><a href="{esc(m.get("linkedin", ""))}">LinkedIn</a><a href="{ORCID}">ORCID</a><a href="{SCHOLAR}">Scholar</a></p>
-    <p class="links"><a href="site-index.html">Index</a><a href="khyalee/">Khyal<span class="pa" lang="pa">ਖ਼ਿਆਲ</span></a></p>
+    <p class="links"><a href="khyalee/">Khyal<span class="pa" lang="pa">ਖ਼ਿਆਲ</span></a></p>
     <p class="how"><span class="swatch"></span>Anything highlighted opens here.</p>
   </div>
 '''

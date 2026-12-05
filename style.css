@@ -926,27 +926,32 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 
 /* ---------- the line: the header of every page ----------
    The name and the menu stand on a rule as wide as the window, and the Gurmukhi name hangs from it.
-   A word is a box of no height; a bottom margin of .375em (half of IBM Plex Mono's ascent less its
-   descent) puts its baseline on the rule. Noto Serif Gurmukhi's headline lies .622em above its
-   baseline, so a box of no height .333em below the rule's upper edge lays that headline over the
-   rule. The menu's links are the ones the site has always had. The archived homepages
-   (html[data-home]) keep their own headers. */
-:root { --t: 3px; --pad: clamp(1rem, 4vw, 2.5rem); }
-:root:not([data-home]) .top { position: relative; align-items: flex-end; gap: 0 2rem; min-height: 5rem; margin-bottom: calc(var(--t) + .8rem); padding-block: 0; }
+   The page you are on is the large word; on the homepage that is the name. A word is a box of no
+   height; a bottom margin of .375em (half of IBM Plex Mono's ascent less its descent) puts its
+   baseline on the rule. Noto Serif Gurmukhi's headline lies .622em above its baseline, so a box of
+   no height .333em below the rule's upper edge lays that headline over the rule. The archived
+   homepages (html[data-home]) keep their own headers. */
+:root { --t: 3px; --pad: clamp(1rem, 4vw, 2.5rem); --big: clamp(2.4rem, 4.6vw, 4rem); }
+:root:not([data-home]) .top { position: relative; justify-content: flex-start; align-items: flex-end; gap: 0 2.4rem; min-height: 7.4rem; margin-bottom: calc(var(--t) + .8rem); padding-block: 0; }
 /* the rule: its shadow carries it to both edges of the window without making the page any wider */
 :root:not([data-home]) .top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--t); background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
 :root:not([data-home]) .brand, :root:not([data-home]) .nav a { display: block; margin-bottom: .375em; line-height: 0; white-space: nowrap; }
 :root:not([data-home]) .brand { margin-left: 7.2rem; font-size: 1.05rem; font-weight: 600; letter-spacing: -.03em; }   /* clear of the Gurmukhi's raised strokes */
 :root:not([data-home]) .brand .pa { position: absolute; left: var(--pad); top: calc(100% + .333em); margin: 0; font-size: 1.35rem; font-weight: 400; letter-spacing: 0; line-height: 0; color: var(--ink); }
-:root:not([data-home]) .nav { align-items: flex-end; }
+:root:not([data-home]) .nav { flex: 1; align-items: flex-end; gap: 0 1.6rem; font-size: 1.05rem; }
+:root:not([data-home]) .nav a { font-weight: 500; letter-spacing: -.03em; text-decoration: none; }
+:root:not([data-home]) .nav a:hover { color: var(--gold); }
+:root:not([data-home]) .nav a[aria-current="page"] { font-size: var(--big); font-weight: 600; letter-spacing: -.055em; }
 :root:not([data-home]) .top .theme-toggle { position: static; margin: 0 -.4rem .15rem 0; }
+:root:not([data-home]) .nav > .theme-toggle:first-of-type { margin-left: auto; }
 :root:not([data-home]) .top .theme-toggle + .theme-toggle { margin-left: -1rem; }
-@media (max-width: 760px) {   /* the name above, the menu on the line, the Gurmukhi hanging at the right */
-  :root:not([data-home]) .top { min-height: 0; margin-bottom: calc(var(--t) + 1.7rem); padding-top: 2.5rem; row-gap: 2rem; }
+@media (max-width: 900px) {   /* the name above; the menu's small words, then the large one on the line; the Gurmukhi hanging at the right */
+  :root { --big: min(12.6vw, 4rem); }
+  :root:not([data-home]) .top { min-height: 0; margin-bottom: calc(var(--t) + 1.9rem); padding-top: 2.5rem; row-gap: 2rem; }
   :root:not([data-home]) .brand { flex-basis: 100%; margin-left: 0; }
-  :root:not([data-home]) .nav { flex-basis: 100%; }
-  :root:not([data-home]) .brand .pa { left: auto; right: var(--pad); }
-  :root:not([data-home]) .top .theme-toggle { margin-left: auto; }
+  :root:not([data-home]) .nav { flex-basis: 100%; gap: calc(var(--big) * .9 + .7rem) clamp(.5rem, 2.6vw, 1rem); font-size: clamp(.78rem, 3.6vw, .9rem); }
+  :root:not([data-home]) .nav a[aria-current="page"] { order: 2; flex: 0 0 100%; }
+  :root:not([data-home]) .brand .pa { left: auto; right: var(--pad); font-size: 1.6rem; }
   :root:not([data-home]) .top .theme-toggle + .theme-toggle { margin-left: -.6rem; }
 }
 /* on the homepage the name is the large word on the line */
@@ -954,15 +959,15 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
   :root:not([data-home]) .home-d .top { flex: 0 0 31vh; width: 100%; max-width: none; min-height: 0; margin-bottom: 0; padding-inline: var(--pad); }
   :root:not([data-home]) .home-d .brand { margin-left: 0; font-size: var(--L); letter-spacing: -.055em; }
   :root:not([data-home]) .home-d .brand .pa { left: calc(var(--pad) + (100% - 2 * var(--pad)) * .415); font-size: var(--P); }
-  :root:not([data-home]) .home-d .nav { gap: 0 1.4vw; font-size: clamp(.8rem, 1.15vw, 1.05rem); }
+  :root:not([data-home]) .home-d .nav { flex: 0 1 auto; margin-left: auto; gap: 0 1.4vw; font-size: clamp(.8rem, 1.15vw, 1.05rem); }
+  :root:not([data-home]) .home-d .nav > .theme-toggle:first-of-type { margin-left: .2vw; }
 }
 @media (max-width: 1099px) {
   .home-d { --t: 4px; }
   :root:not([data-home]) .home-d .top { max-width: none; min-height: 0; margin-bottom: calc(var(--t) + 10.6vw * 1.1 + 1.4rem); padding: 2.2rem var(--pad) 0; row-gap: calc(9.2vw * .8 + 1rem); }
-  :root:not([data-home]) .home-d .nav { order: -1; flex-basis: 100%; }
+  :root:not([data-home]) .home-d .nav { order: -1; flex-basis: 100%; gap: 0 clamp(.5rem, 2.6vw, 1rem); font-size: clamp(.78rem, 3.6vw, .9rem); }
   :root:not([data-home]) .home-d .brand { flex-basis: 100%; margin-left: 0; font-size: 9.2vw; letter-spacing: -.055em; }
   :root:not([data-home]) .home-d .brand .pa { left: auto; right: var(--pad); font-size: 10.6vw; }
-  :root:not([data-home]) .home-d .nav > .theme-toggle:first-of-type { margin-left: auto; }
 }
 @media (min-width: 701px) and (max-width: 1099px) { .home-d { --pad: 3rem; } }   /* clear of the { } at the window's edges */
 /* where the { } sit in a row under the header (touch screens, narrow windows), that row stays clear of the hanging name */
