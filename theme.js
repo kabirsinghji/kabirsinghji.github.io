@@ -3,9 +3,10 @@
    colours panel beside it saves a palette: a highlighter (blue, green, purple or a hex of their own)
    and, if they like, their own page and text colours, from which style.css mixes everything between.
    Loaded in <head> without defer so a saved choice applies before the first paint. Pages that draw
-   with theme colours listen for 'themechange'. */
+   with theme colours listen for 'themechange'. The magnifier beside the two opens the search (search.js,
+   loaded the first time it is needed). */
 (function () {
-  var root = document.documentElement, KEY = 'theme', PKEY = 'palette';
+  var root = document.documentElement, KEY = 'theme', PKEY = 'palette', me = document.currentScript;
   function saved(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function keep(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function hex(v) { return /^#[0-9a-f]{6}$/i.test(v || '') ? v : ''; }
@@ -41,6 +42,7 @@
   var MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
   var SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
   var INKS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="9.2" r="5.4"/><circle cx="14.8" cy="14.8" r="5.4"/></svg>';
+  var GLASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.3"/><path d="M15.3 15.3l5.2 5.2"/></svg>';
   var HL = [['blue', '#C9D5FF'], ['green', '#BFE5C4'], ['purple', '#DCCDF7']];
   var WHITE_AND_BLUE = { bg: '#FFFFFF', ink: '#1B2CA0', accent: '#A85A00' };
 
@@ -134,6 +136,23 @@
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && cb.getAttribute('aria-expanded') === 'true') { show(false); cb.focus(); } });
     document.addEventListener('click', function (ev) { if (panel && !panel.hidden && !panel.contains(ev.target) && !cb.contains(ev.target)) show(false); });
     host.appendChild(cb);
+
+    /* ---- search: the magnifier stands first of the three; a result's link (?find=) is finished on the page it leads to ---- */
+    var sb = document.createElement('button'), file = null;
+    sb.type = 'button';
+    sb.className = 'theme-toggle';
+    sb.innerHTML = GLASS;
+    sb.title = 'Search the site';
+    sb.setAttribute('aria-label', sb.title);
+    sb.setAttribute('aria-expanded', 'false');
+    function search(then) {
+      if (window.SiteSearch) return then();
+      if (!file) { file = document.createElement('script'); file.src = new URL('search.js?v=1', me.src); document.head.appendChild(file); }
+      file.addEventListener('load', then);
+    }
+    sb.addEventListener('click', function () { search(function () { window.SiteSearch.toggle(top, sb); }); });
+    host.insertBefore(sb, btn);
+    if (/[?&]find=/.test(location.search)) search(function () { window.SiteSearch.land(); });
   });
 })();
 
