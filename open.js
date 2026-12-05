@@ -1,7 +1,8 @@
 /* The homepage paragraph. A highlighted phrase (a.o) opens the rest of its sentence, the .m that
    follows it, in place; one is open at a time, and the address remembers which (#say-peptides).
-   From 1100 px wide, where the page is one screen, the type is refitted to the largest size at
-   which the paragraph still fits its box; at its smallest it scrolls there. */
+   From 960 px wide, where the page is one screen, the type is refitted to the largest size at
+   which the paragraph still fits its box; at its smallest it scrolls there. It is refitted again
+   whenever the box changes size or a font arrives, since either changes how much room the words take. */
 (function () {
   var para = document.getElementById('para');
   if (!para) return;
@@ -9,14 +10,15 @@
 
   function fit() {
     para.style.fontSize = '';
-    if (window.innerWidth < 1100) return;
-    var lo = 15, hi = Math.min(34, window.innerWidth * .0215), room = sheet.clientHeight;
+    if (window.innerWidth < 960) return;
+    var lo = 13, hi = Math.min(34, window.innerWidth * .0215), room = sheet.clientHeight - 1;   // a pixel to spare: a rounding must not leave the box scrolling
+    function fits() { return para.getBoundingClientRect().height <= room; }
     para.style.fontSize = hi + 'px';
-    if (para.offsetHeight <= room) return;
+    if (fits()) return;
     for (var i = 0; i < 9; i++) {
       var mid = (lo + hi) / 2;
       para.style.fontSize = mid + 'px';
-      if (para.offsetHeight <= room) lo = mid; else hi = mid;
+      if (fits()) lo = mid; else hi = mid;
     }
     para.style.fontSize = lo + 'px';
   }
@@ -43,6 +45,9 @@
   });
   window.addEventListener('hashchange', fromHash);
   window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(sheet);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit);
   fromHash();
 })();
