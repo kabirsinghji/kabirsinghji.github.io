@@ -697,6 +697,24 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
   .cv-page .d-more { display: block !important; content-visibility: visible !important; }
 }
 
+/* ---------- Science, one project at a time (sections.js) ----------
+   From 900 px wide the page's sections are listed down the left, in the CV's list (.cv-index), and
+   one shows at a time. sections.js builds it, so with scripts off the page is all of them in a row.
+   A split project also gets its width back here: `.project { max-width: 46rem }` further up
+   outranks `.project--split`, which had left the answers beside the figure 11rem wide. */
+:root:not([data-home="diptych"]) .sx .project--split { max-width: 100%; grid-template-columns: minmax(0, 46rem); }
+.sx .split-figure { max-width: 34rem; }
+@media screen and (min-width: 900px) {
+  .sx.is-built { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0 3rem; align-items: start; padding-top: 1.4rem; }
+  .sx-panels > section { padding-top: 0; }
+  .sx-panels > .sx-two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+  .sx-panels > .sx-two > figure { margin-top: 0; }
+  .sx-panels > section:not(.is-on) { display: none; }
+}
+@media screen and (min-width: 1200px) {
+  :root:not([data-home="diptych"]) .sx .project--split { grid-template-columns: minmax(0, 46rem) minmax(0, 17rem); gap: 2rem 2.6rem; }
+}
+
 /* ---------- the CV's threads since 2023 (tools/build.py gantt) ---------- */
 .gantt { margin-top: .4rem; }
 .gantt-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 0 0 1.2rem; padding: 0; list-style: none; font-family: var(--mono); font-size: .74rem; color: var(--soft); }
