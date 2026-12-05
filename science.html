@@ -18,13 +18,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=18">
 <script src="theme.js?v=2"></script>
 <script src="peek.js?v=9" defer></script>
 <script src="beat.js?v=2" defer></script>
 <script src="antibody.js?v=1" defer></script>
 <script src="figs.js?v=3" defer></script>
 <script src="pager.js?v=1" defer></script>
+<script src="sections.js?v=1" defer></script>
 </head>
 <body>
 <header class="wrap top">
@@ -47,6 +48,9 @@
     </p>
   </header>
 
+  <div class="sx" data-sections="Science projects">
+
+  <section id="overview" class="sx-two" data-name="Overview">
   <figure class="mol">
     <div class="mol-stage">
       <canvas tabindex="0" role="img" aria-label="The anti-GlialCAM antibody fragment from the paper, drawn from its coordinates; it turns with the cursor, and clicking, or pressing Enter, docks copies of the peptide CAP8 into its binding site."></canvas>
@@ -66,6 +70,7 @@
       left, the corresponding peptide&ndash;target complex in PyMOL on the right.
     </figcaption>
   </figure>
+  </section>
 
   <!-- ================= PROJECTS =================
        Each block below is a template. The facts are from your CV; the
@@ -73,7 +78,7 @@
        properly. Delete any block you don't want.
   ============================================== -->
 
-  <section class="project">
+  <section id="fertilization" class="project" data-name="Male contraceptive">
     <h2>Cyclic peptides that block fertilization</h2>
     <p class="project-meta"><img class="mark" src="logos/njit.webp" alt="" width="264" height="263"><img class="mark" src="logos/uh.webp" alt="">KumarLab &middot; NJIT, then University of Houston &middot; PI: Dr. Vivek Kumar &middot; 2023&ndash;present</p>
     <dl class="qa">
@@ -91,7 +96,7 @@
     </dl>
   </section>
 
-  <section class="project project--split">
+  <section id="ms" class="project project--split" data-name="Multiple sclerosis">
     <div class="split-text">
     <h2>A cyclic peptide for multiple sclerosis</h2>
     <p class="project-meta"><img class="mark" src="logos/njit.webp" alt="" width="264" height="263"><img class="mark" src="logos/uh.webp" alt="">KumarLab &middot; NJIT, then University of Houston &middot; PI: Dr. Vivek Kumar &middot; published 2026</p>
@@ -149,7 +154,7 @@
     </aside>
   </section>
 
-  <section class="project">
+  <section id="bagel" class="project" data-name="BAGEL">
     <h2>BAGEL — searching biomolecular energy landscapes</h2>
     <p class="project-meta"><img class="mark" src="logos/imperial.webp" alt="" width="224" height="360">Imperial College London &middot; PI: Prof. Stefano Angioletti-Uberti &middot; 2026&ndash;present</p>
     <dl class="qa">
@@ -162,7 +167,7 @@
     </dl>
   </section>
 
-  <section class="project">
+  <section id="amyloid" class="project" data-name="Amyloid aggregation">
     <h2>Amyloid aggregation as a self-exciting process</h2>
     <p class="project-meta"><img class="mark" src="logos/njit.webp" alt="" width="264" height="263">NJIT &middot; PI: Dr. James Maclaurin &middot; 2025&ndash;2026</p>
     <dl class="qa">
@@ -175,7 +180,7 @@
     </dl>
   </section>
 
-  <section class="project">
+  <section id="mapk" class="project" data-name="MAPK/ERK pathway">
     <h2>Modelling the MAPK/ERK pathway in cancer</h2>
     <p class="project-meta"><img class="mark" src="logos/njit.webp" alt="" width="264" height="263">NJIT &middot; PI: Dr. Horacio Rotstein &middot; 2026&ndash;present</p>
     <dl class="qa">
@@ -240,9 +245,7 @@
     </figure>
   </section>
 
-
-
-
+  </div>
 
 
 
