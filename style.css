@@ -926,8 +926,8 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 
 /* ---------- the line: the header of every page ----------
    The name and the menu stand on a rule as wide as the window, and the Gurmukhi name hangs from it.
-   The page you are on is the large word; on the homepage that is the name. A word is a box of no
-   height; a bottom margin of .375em (half of IBM Plex Mono's ascent less its descent) puts its
+   The page you are on is the large word; on the homepage that is the name. A word takes no height
+   in its row but .375em beneath it (half of IBM Plex Mono's ascent less its descent), which puts its
    baseline on the rule. Noto Serif Gurmukhi's headline lies .622em above its baseline and is .067em
    thick. The hanging name carries a strut .622em tall standing on its baseline, so the top of its box
    is the top of that headline whatever font the browser measures the line with (the Gurmukhi face has
@@ -937,7 +937,9 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 :root:not([data-home]) .top { position: relative; justify-content: flex-start; align-items: flex-end; gap: 0 2.4rem; min-height: 7.4rem; margin-bottom: calc(var(--t) + .8rem); padding-block: 0; }
 /* the rule: its shadow carries it to both edges of the window without making the page any wider */
 :root:not([data-home]) .top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--t); background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
-:root:not([data-home]) .brand, :root:not([data-home]) .nav a { display: block; margin-bottom: .375em; line-height: 0; white-space: nowrap; }
+/* the padding gives a word a box the size of its letters (to point at, to focus, to carry from page to page);
+   the margins take it back out, so it still stands in the row as a box of no height with .375em beneath it */
+:root:not([data-home]) .brand, :root:not([data-home]) .nav a { display: block; margin-block: -.65em -.275em; padding-block: .65em; line-height: 0; white-space: nowrap; }
 :root:not([data-home]) .brand { margin-left: 7.2rem; font-size: 1.05rem; font-weight: 600; letter-spacing: -.03em; }   /* clear of the Gurmukhi's raised strokes */
 :root:not([data-home]) .brand .pa { position: absolute; z-index: 1; left: var(--pad); top: 100%; margin: 0; font-size: 1.35rem; font-weight: 400; letter-spacing: 0; line-height: 0; color: var(--ink); }
 :root:not([data-home]) .brand .pa::after { content: ""; display: inline-block; height: .622em; vertical-align: baseline; }
@@ -946,7 +948,7 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 :root:not([data-home]) .brand .pa::before { content: ""; position: absolute; z-index: -1; right: .17em; top: -.5px; width: .485em; height: calc(var(--t) + 1px); background: var(--bg); }
 :root:not([data-home]) .nav { flex: 1; align-items: flex-end; gap: 0 1.6rem; font-size: 1.05rem; }
 :root:not([data-home]) .nav a { font-weight: 500; letter-spacing: -.03em; text-decoration: none; }
-:root:not([data-home]) .nav a:hover { color: var(--gold); }
+:root:not([data-home]) .nav a:hover, :root:not([data-home]) .brand:hover { color: var(--gold); }
 :root:not([data-home]) .nav a[aria-current="page"] { font-size: var(--big); font-weight: 600; letter-spacing: -.055em; }
 :root:not([data-home]) .top .theme-toggle { position: static; margin: 0 -.4rem .15rem 0; }
 :root:not([data-home]) .nav > .theme-toggle:first-of-type { margin-left: auto; }
@@ -982,9 +984,29 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 @media (min-width: 1100px) { :root:not([data-home]) .home-d .pager-row { order: 1; width: 100%; max-width: none; margin: 0; padding-inline: var(--pad); } .home-d .foot { order: 2; } }
 @media print { :root:not([data-home]) .top::after { box-shadow: none; clip-path: none; } }
 
+/* ---------- from page to page ----------
+   Where the browser can carry one page into the next (Chrome, Edge, Safari), each part of the header keeps its
+   identity across a click: the word of the page being opened grows on the line, the one being left shrinks back,
+   the line and the hanging name move to where the new page has them, and the rest of the page fades across.
+   Other browsers, and anyone who has asked for less motion, simply get the next page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+:root:not([data-home]) .top::after { view-transition-name: h-line; }
+:root:not([data-home]) .brand { z-index: 1; view-transition-name: h-name; }   /* above the rule, so the hanging name's opening over ਘ still shows */
+:root:not([data-home]) .brand .pa { view-transition-name: h-pa; }
+:root:not([data-home]) .nav a[href="cv.html"] { view-transition-name: h-cv; }
+:root:not([data-home]) .nav a[href="science.html"] { view-transition-name: h-science; }
+:root:not([data-home]) .nav a[href="history.html"] { view-transition-name: h-history; }
+:root:not([data-home]) .nav a[href="about.html"] { view-transition-name: h-about; }
+:root:not([data-home]) .nav a[href="site-index.html"] { view-transition-name: h-index; }
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+
 /* ---------- colours a visitor picks (theme.js) ----------
    The highlighter is blue, green or purple, or a colour of their own. Their own page and text colours
-   replace --bg and --ink, and everything between the two is mixed from them. */
+   replace --bg and --ink, and everything between the two is mixed from them, the second ink included
+   (--gold: what a word turns when pointed at). */
 :root { --hl-l: #C9D5FF; --hl-d: #9DB0FF; --hl: var(--hl-l); }
 :root[data-hl="green"] { --hl-l: #BFE5C4; --hl-d: #8FD6A3; }
 :root[data-hl="purple"] { --hl-l: #DCCDF7; --hl-d: #C8ACF5; }
@@ -993,7 +1015,7 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 :root[data-palette] {
   --surface: color-mix(in srgb, var(--ink) 4%, var(--bg)); --soft: color-mix(in srgb, var(--ink) 74%, var(--bg)); --faint: color-mix(in srgb, var(--ink) 52%, var(--bg));
   --rule: color-mix(in srgb, var(--ink) 18%, var(--bg)); --grid: color-mix(in srgb, var(--ink) 6%, transparent);
-  --sky: var(--ink); --sky-t: color-mix(in srgb, var(--ink) 12%, var(--bg)); --gold: var(--accent, var(--ink)); --gold-t: color-mix(in srgb, var(--ink) 12%, var(--bg));
+  --sky: var(--ink); --sky-t: color-mix(in srgb, var(--ink) 12%, var(--bg)); --gold: var(--accent, color-mix(in srgb, var(--ink) 58%, var(--bg))); --gold-t: color-mix(in srgb, var(--ink) 12%, var(--bg));
 }
 .colours { position: absolute; z-index: 40; top: calc(100% + var(--t) + .6rem); right: var(--pad); width: 17rem; padding: .9rem 1rem 1rem; border: 1px solid var(--ink); border-radius: 6px; background: var(--bg);
   font-family: var(--mono); font-size: .74rem; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--ink); }

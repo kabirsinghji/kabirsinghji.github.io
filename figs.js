@@ -7,7 +7,7 @@
                        the two court cases above the line and the three books below it.
    .flow               science.html: a density of cell-to-cell variation pushed through the MAPK/ERK
                        model (images from tools/erk_density.py); hovering a label picks out one case.
-   Each figure lays itself out wide or tall to fit its column, and starts when it scrolls into view.
+   Each figure lays itself out wide or tall to fit its column, and starts when half of it has scrolled into view.
    With reduced motion, everything is drawn at once and nothing travels. */
 (function () {
   'use strict';
@@ -21,11 +21,17 @@
     if (parent) parent.appendChild(n);
     return n;
   }
+  /* A figure starts once half of it is in view, or, if it is taller than the window, once what shows of it fills
+     half the window. Opening a section from the list can leave its figure mostly below the fold; starting on the
+     first sliver would play the arrival where nobody sees it. */
   function onView(node, fn) {
     if (!('IntersectionObserver' in window)) return fn();
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); fn(); } });
-    }, { rootMargin: '0px 0px -15% 0px' });
+      es.forEach(function (e) {
+        var room = e.rootBounds ? e.rootBounds.height : window.innerHeight;
+        if (e.isIntersecting && (e.intersectionRatio >= .5 || e.intersectionRect.height >= room * .5)) { io.disconnect(); fn(); }
+      });
+    }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] });
     io.observe(node);
   }
 
@@ -284,6 +290,7 @@
   function flow(fig) {
     var tags = fig.querySelectorAll('.flow-tag'), layers = fig.querySelectorAll('.flow-c');
     function pick(c) {
+      if (c) fig.classList.remove('is-go');   // pointing at a label during the arrival answers at once
       fig.classList.toggle('is-pick', !!c);
       [].forEach.call(tags, function (t) { t.classList.toggle('is-on', t.getAttribute('data-c') === c); });
       [].forEach.call(layers, function (l) { l.classList.toggle('is-on', l.getAttribute('data-c') === c); });
