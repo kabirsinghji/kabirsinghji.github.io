@@ -1088,7 +1088,7 @@ def linkedin_section(cv):
 
 
 # ─────────────────────────────────────────────────────────── page parts ──
-CSS_V = 16
+CSS_V = 17
 # the menu, in order; { } (pager.js) steps through the same pages with Home in front
 NAV = [("cv.html", "CV"), ("science.html", "Science"), ("history.html", "History"), ("about.html", "About")]
 INTRO = ("I design therapeutic peptides with KumarLab, work on computational protein design at Imperial College London, "
@@ -1573,6 +1573,8 @@ def build_cv(cv):
     pdata = protein_data(cv)
     protein_html = protein_section(pdata) if pdata else ""
     protein_js = '\n<script src="protein.js?v=1" defer></script>' if pdata else ""
+    # cv.js folds each entry to its headline and, on a laptop or desktop, shows one section at a time
+    cv_js = '\n<script src="cv.js?v=1" defer></script>'
     head = f'''<section class="wrap d-head" aria-labelledby="cv-h">
   <img class="photo" src="photo-arch.webp" alt="Portrait of Kabir Singh in a khaki turban and dark suit" width="716" height="895">
   <div>
@@ -1588,12 +1590,12 @@ def build_cv(cv):
 <!-- GENERATED from data/cv.json by tools/build.py. Edit through admin.html; changes made here are overwritten on the next build. -->
 <html lang="en">
 <head>
-{page_head("CV — Kabir Singh", "cv.html", "Kabir Singh's CV: the threads since 2023, every entry, and the PDF.", extra=protein_js)}
+{page_head("CV — Kabir Singh", "cv.html", "Kabir Singh's CV: the threads since 2023, every entry, and the PDF.", extra=protein_js + cv_js)}
 </head>
 <body class="cv-page">
 {site_header("cv.html")}
 <main>
-{head}{d_sec("Since 2023", gantt(cv))}{cv_sections(amp_cv(cv))}{protein}</main>
+{head}{d_sec("Since 2023", gantt(cv), "timeline")}{cv_sections(amp_cv(cv))}{protein}</main>
 
 {site_footer(m)}
 </body>
