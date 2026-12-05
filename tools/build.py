@@ -1088,7 +1088,7 @@ def linkedin_section(cv):
 
 
 # ─────────────────────────────────────────────────────────── page parts ──
-CSS_V = 17
+CSS_V = 19
 # the menu, in order; { } (pager.js) steps through the same pages with Home in front
 NAV = [("cv.html", "CV"), ("science.html", "Science"), ("history.html", "History"), ("about.html", "About")]
 INTRO = ("I design therapeutic peptides with KumarLab, work on computational protein design at Imperial College London, "
@@ -1144,7 +1144,7 @@ def page_head(title, canonical, desc, extra="", top=""):
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 {FONT_PRELOAD}
 <link rel="stylesheet" href="style.css?v={CSS_V}">
-<script src="theme.js?v=2"></script>
+<script src="theme.js?v=3"></script>
 <script src="peek.js?v=9" defer></script>
 <script src="pager.js?v=1" defer></script>
 <script src="beat.js?v={BEAT_JS_V}" defer></script>{extra}'''
@@ -1222,7 +1222,7 @@ def build_diptych(cv):
 <link rel="preload" href="fonts/spectral-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={CSS_V}">
-<script src="theme.js?v=2"></script>
+<script src="theme.js?v=3"></script>
 <script src="peek.js?v=9" defer></script>
 <script src="pager.js?v=1" defer></script>
 <script src="beat.js?v={BEAT_JS_V}" defer></script>
@@ -1362,28 +1362,47 @@ NOW_JS = """<script>
 </script>"""
 
 
+# The homepage paragraph. A phrase in <a class="o" href="#say-KEY"> opens the <span class="m" data-m="KEY">
+# that follows it (open.js); every other link goes to the page or section that says more.
+HOME_PARA = """I&rsquo;m an aspiring physician-scientist studying
+<a class="o" href="#say-mathbio">mathematical biology</a><span class="m" data-m="mathbio" hidden> the point where mathematics takes over from biology because of practical limits on what can be measured or tested directly. It covers everything from population modelling to cell growth to drug design, which is where I spend most of my time. I major in it with minors in Biomedical Engineering Technology, History, and Philosophy &amp; Applied Ethics, and honors tracks in Medical Humanities and Global Studies; here is <a href="cv.html#education">the degree in full</a></span>
+at NJIT&rsquo;s Albert Dorman Honors College, class of 2027, and working as
+<a class="o" href="#say-emt">an EMT</a><span class="m" data-m="emt" hidden> licensed in New Jersey, riding with the NJIT First Aid Squad and before that the Marlboro First Aid Squad, with over 2,000 hours across EMS roles; I also teach <a href="cv.html#clinical">Stop the Bleed</a>, in English and Punjabi, at New Jersey gurdwaras</span>.
+I design <a class="o" href="#say-peptides">therapeutic peptides</a><span class="m" data-m="peptides" hidden> cyclic ones: <a href="science.html#ms">one that blocks the autoantibodies of multiple sclerosis</a>, published in 2026, and <a href="science.html#fertilization">one that blocks fertilization</a>, a non-hormonal male contraceptive with a manuscript and a patent application in preparation</span>
+with KumarLab, work on <a href="science.html#bagel">computational protein design</a> at Imperial College London, and build
+<a class="o" href="#say-models">mathematical models</a><span class="m" data-m="models" hidden> so far of <a href="science.html#amyloid">amyloid aggregation as a self-exciting process</a> and of <a href="science.html#mapk">the MAPK/ERK pathway in cancer</a></span>
+of systems too messy to measure directly. As an Emerging Scholars Research Fellow at the Harvard Sikh Center I study how <a href="sikh-studies.html">the early Khalsa</a> came to speak for the Sikh panth; I have also mapped religion in <a href="medieval-italy.html">the medieval Italian city</a> and am studying how American medicine learned to talk about <a href="history-of-medicine.html">dying</a>.
+The rest is in <a class="o" href="#say-cv">my CV</a><span class="m" data-m="cv" hidden> which has
+<a href="cv.html">a timeline since 2023</a>, <a href="cv.html#education">education</a>, <a href="cv.html#research">research experience</a>, <a href="cv.html#publications">publications and manuscripts</a>, <a href="cv.html#presentations">presentations</a>, <a href="cv.html#features">lectures and features</a>, <a href="cv.html#funding">funding and honours</a>, <a href="cv.html#skills">skills and languages</a>, <a href="cv.html#clinical">clinical and translational work</a>, <a href="cv.html#service">academic service</a>, <a href="cv.html#leadership">leadership and community</a>, <a href="cv.html#certifications">certifications</a>, <a href="cv.html#interests">interests</a> and, for the curious, <a href="cv.html#protein">the whole of it as a protein</a>; it is also a file, as <a href="cv/cv.pdf">PDF</a>, <a href="cv/cv.docx">Word</a> or <a href="cv/cv.txt">plain text</a></span>
+and in what I do <a href="about.html#beyond-h">beyond research</a>. I&rsquo;m based in New Jersey, where it&rsquo;s currently <span class="now-time">daytime somewhere</span>."""
+
+
 def build_index(cv):
-    """index.html: the homepage. About and contact, on one screen (style.css, "the homepage on one screen")."""
+    """index.html: the homepage. One paragraph that opens, and how to reach me, on one screen (style.css,
+    "the homepage: one screen, one paragraph that opens")."""
     m = cv["meta"]
     esc = html.escape
     email = esc(m.get("email", ""))
-    about = f'''<div class="lede">
-  <p>I&rsquo;m an aspiring physician-scientist, studying Mathematical Biology at <a href="https://honors.njit.edu/">NJIT&rsquo;s Albert Dorman Honors College</a>, Class of 2027, and working as an EMT.</p>
-  <p>{INTRO}</p>
-  <p>I&rsquo;m based in New Jersey, where it&rsquo;s currently <span class="now-time">daytime somewhere</span>.</p>
-</div>'''
-    contact = rows([d_row("Email", f"<b>{email}</b>", f"mailto:{email}"),
-                    d_row("LinkedIn", "<b>kabir-singh-ji</b>", esc(m.get("linkedin", ""))),
-                    d_row("ORCID", "<b>0009-0002-5159-5879</b>", ORCID),
-                    d_row("Scholar", "<b>Google Scholar</b>", SCHOLAR),
-                    d_row("CV", "<b>Download, PDF</b>", "cv/cv.pdf")])
-    body = d_sec("About", about) + d_sec("Contact", contact)
+    body = f'''  <div class="sheet">
+<div class="para" id="para">
+{HOME_PARA}
+</div>
+  </div>
+  <div class="reach">
+    <p><a href="mailto:{email}">{email}</a></p>
+    <p class="links"><a href="cv/cv.pdf">CV, PDF</a><a href="{esc(m.get("linkedin", ""))}">LinkedIn</a><a href="{ORCID}">ORCID</a><a href="{SCHOLAR}">Scholar</a></p>
+    <p class="links"><a href="site-index.html">Index</a><a href="khyalee/">Khyal<span class="pa" lang="pa">ਖ਼ਿਆਲ</span></a></p>
+    <p class="how"><span class="swatch"></span>Anything highlighted opens here.</p>
+  </div>
+'''
     return f'''<!DOCTYPE html>
 <!-- GENERATED from data/cv.json by tools/build.py. Edit through admin.html; changes made here are overwritten on the next build. -->
 <html lang="en">
 <head>
 {page_head("Kabir Singh", "", "Kabir Singh — aspiring physician-scientist, Mathematical Biology at NJIT. Computational peptide design, MAPK/ERK pathway modelling, the history of medicine, and early modern Sikh history.", top=f'''
-<script src="arrival.js?v={ARRIVAL_JS_V}"></script>''')}
+<script src="arrival.js?v={ARRIVAL_JS_V}"></script>''', extra='''
+<script src="open.js?v=1" defer></script>
+<noscript><style>.m[hidden] { display: inline; }</style></noscript>''')}
 <script type="application/ld+json">
 {{
   "@context": "https://schema.org",
@@ -1399,7 +1418,7 @@ def build_index(cv):
 </head>
 <body class="home-d">
 {site_header()}
-<main>
+<main class="home-main">
 {body}</main>
 
 {site_footer(m)}
