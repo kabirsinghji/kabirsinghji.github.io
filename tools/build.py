@@ -1111,7 +1111,7 @@ def site_footer(m):
     email = esc(m.get("email", ""))
     return f'''<footer class="foot">
   <div class="wrap">
-    <p class="meta"><span class="open">Open to correspondence</span> &middot; <a href="mailto:{email}">{email}</a><br>Last updated {esc(m.get("asOf", ""))} &middot; <a href="curious.html">The long way round</a> &middot; <a href="admin.html">Admin</a></p>
+    <p class="meta"><span class="open">Open to correspondence</span> &middot; <a href="mailto:{email}">{email}</a><br>Last updated {esc(m.get("asOf", ""))} &middot; <a href="khyalee/">Khyal<span class="pa" lang="pa">ਖ਼ਿਆਲ</span></a> &middot; <a href="curious.html">The long way round</a> &middot; <a href="admin.html">Admin</a></p>
     <div class="sign-off">
       <p class="couplet" lang="fa" dir="rtl" title="Deg o tegh o fateh o nusrat-i bedirang, yāft az Nānak Gurū Gobind Singh">دیگ و تیغ و فتح و نصرت بیدرنگ<br>یافت از نانک گورو گوبند سنگه</p>
       <p class="pa" lang="pa">ਅਕਾਲ ਸਹਾਇ</p>

@@ -301,12 +301,6 @@ ul.plain li { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
 .topic h2 { font-family: var(--display); font-weight: 400; font-size: 1.5rem; margin: 0 0 .4rem; color: var(--ink); }
 .topic p { font-size: .95rem; color: var(--soft); margin: 0 0 1rem; }
 .topic-go { margin-top: auto; font-weight: 600; font-size: .9rem; color: var(--gold); }
-/* Khyal, kept on a site of its own: one wide card under the topics, and the last word in the History menu */
-.topic--out { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.6rem; }
-.topic--out h2, .topic--out p { margin: 0; }
-.topic--out p { flex: 1 1 18rem; }
-.topic--out .topic-go { margin-top: 0; }
-.topic .pa, .subnav .pa { margin-left: .4rem; font-family: var(--pa); }
 
 .pinned { display: block; width: 100%; height: auto; border: 6px solid var(--surface); border-radius: 4px; box-shadow: 0 2px 14px rgba(20, 22, 26, .18); transform: rotate(-2.5deg); transition: transform .3s ease; }
 .pinned:hover { transform: rotate(0); }
@@ -593,6 +587,7 @@ html.paging .pager-veil { opacity: 1; transform: translate(-50%, -50%) scale(1);
 .foot .open { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); }
 .foot .open::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); }
 .foot .meta a { color: inherit; }
+.foot .meta .pa { margin-left: .4rem; font-size: 1em; color: inherit; }   /* Khyal's name, in the line of links */
 .foot .meta button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* ---------- label-and-rows sections (home, CV, curious) ---------- */
