@@ -981,6 +981,7 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
   :root:not([data-home]) .home-d .brand .pa { left: auto; right: var(--pad); font-size: 10.6vw; }
 }
 @media (min-width: 701px) and (max-width: 959px) { .home-d { --pad: 3rem; } }   /* clear of the { } at the window's edges */
+@media (max-width: 350px) { :root:not([data-home]) .home-d .nav { column-gap: .375rem; font-size: .74rem; } }   /* the narrowest phones: five words and three buttons still share a row */
 /* where the { } sit in a row under the header (touch screens, narrow windows), that row stays clear of the hanging name */
 @media (hover: none), (max-width: 700px) { :root:not([data-home]) .top { margin-bottom: calc(var(--t) + 1.9rem); } }
 @media (min-width: 960px) { :root:not([data-home]) .home-d .pager-row { order: 1; width: 100%; max-width: none; margin: 0; padding-inline: var(--pad); } .home-d .foot { order: 2; } }
@@ -1032,6 +1033,23 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 .colours input { height: 1.7rem; border: 1px solid var(--rule); border-radius: 4px; background: none; color: var(--ink); font: inherit; }
 .colours input[type="color"] { width: 100%; padding: 1px; cursor: pointer; }
 .colours input[type="text"] { width: 100%; padding: 0 .4rem; }
+
+/* ---------- search (search.js): the magnifier in the header, and the panel it opens ---------- */
+.search { position: absolute; z-index: 40; top: calc(100% + var(--t) + .6rem); right: var(--pad); width: min(32rem, calc(100% - 2 * var(--pad))); max-height: min(36rem, 62vh); overflow-y: auto; overscroll-behavior: contain;
+  padding: .9rem 1rem .3rem; border: 1px solid var(--ink); border-radius: 6px; background: var(--bg); font-family: var(--mono); font-size: .74rem; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--soft); }
+.search[hidden] { display: none; }
+.search input { display: block; width: 100%; margin-top: .2rem; padding: .25rem 0; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font-family: var(--read); font-size: 1.2rem; }
+.search input:focus { outline: none; box-shadow: 0 1px 0 var(--ink); }
+.search input::placeholder { color: var(--faint); font-style: italic; }
+.search-n { margin: .6rem 0; }
+.search .hit { display: block; padding: .6rem 0 .7rem; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.search .hit b { display: block; margin-top: .1rem; font-family: var(--read); font-size: 1.05rem; font-weight: 600; line-height: 1.25; }
+.search .hit:hover b, .search .hit:focus-visible b { color: var(--gold); }
+.search .line { display: block; margin-top: .15rem; font-family: var(--read); font-size: .95rem; line-height: 1.35; }
+/* a word that was searched for, in a result and on the page the result leads to: the highlighter */
+.search mark, ::highlight(found) { background-color: var(--hl); color: var(--ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .search mark, :root:not([data-theme="light"])::highlight(found) { color: var(--bg); } }
+:root[data-theme="dark"] .search mark, :root[data-theme="dark"]::highlight(found) { color: var(--bg); }
 
 /* ---------- the index (site-index.html): every name, place and method, and the section it leads to ---------- */
 .ix { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.6rem 3rem; align-items: start; padding-top: 1rem; }

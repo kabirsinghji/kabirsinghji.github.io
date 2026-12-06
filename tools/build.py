@@ -1088,7 +1088,7 @@ def linkedin_section(cv):
 
 
 # ─────────────────────────────────────────────────────────── page parts ──
-CSS_V = 23
+CSS_V = 24
 # the menu, in order; { } (pager.js) steps through the same pages with Home in front
 NAV = [("cv.html", "CV"), ("science.html", "Science"), ("history.html", "History"), ("about.html", "About")]
 INDEX = ("site-index.html", "Index")   # last in the site's menu; the archived homepages keep the four above
@@ -1145,7 +1145,7 @@ def page_head(title, canonical, desc, extra="", top=""):
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 {FONT_PRELOAD}
 <link rel="stylesheet" href="style.css?v={CSS_V}">
-<script src="theme.js?v=3"></script>
+<script src="theme.js?v=4"></script>
 <script src="peek.js?v=9" defer></script>
 <script src="pager.js?v=1" defer></script>
 <script src="beat.js?v={BEAT_JS_V}" defer></script>{extra}'''
@@ -1223,7 +1223,7 @@ def build_diptych(cv):
 <link rel="preload" href="fonts/spectral-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={CSS_V}">
-<script src="theme.js?v=3"></script>
+<script src="theme.js?v=4"></script>
 <script src="peek.js?v=9" defer></script>
 <script src="pager.js?v=1" defer></script>
 <script src="beat.js?v={BEAT_JS_V}" defer></script>
