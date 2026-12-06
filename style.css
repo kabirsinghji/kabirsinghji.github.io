@@ -339,7 +339,9 @@ ul.plain li { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
    ============================================================ */
 .about-photo { margin: 1rem auto 0; max-width: 17rem; }
 .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 6px 6px; background: var(--rule); }
-.about-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 2.4rem 3.5rem; align-items: start; padding-top: 2.4rem; }
+/* About: the molecule card floats at the right and the text wraps round it: narrow beside the card, its full measure below. */
+.about-intro { display: flow-root; padding-top: 2.4rem; }
+.about-intro .viewport { float: right; width: 30rem; margin: 0 0 1.4rem 3.5rem; }
 .dropcap::first-letter { float: left; font-family: var(--display); font-weight: 300; font-size: 4.6em; line-height: .8; padding: .06em .1em 0 0; color: var(--sky); }
 .about-more { padding-top: 2rem; }
 
@@ -387,8 +389,9 @@ ul.plain li { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
   .li-row { grid-auto-columns: minmax(15rem, 78%); }
   .project--split, .split--media { grid-template-columns: 1fr; }
   .split-figure { max-width: 34rem; }
-  .about-intro { grid-template-columns: 1fr; }
-  .about-intro .viewport { max-width: 32rem; }
+  .about-intro { display: flex; flex-direction: column; gap: 2.4rem; }   /* one column: the card comes after the second paragraph */
+  .about-intro .viewport { float: none; order: 1; width: auto; max-width: 32rem; margin: 0; }
+  .about-intro .prose:last-child { order: 2; }
   .why { grid-template-columns: 1fr; }
 }
 @media (max-width: 800px) {
