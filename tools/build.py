@@ -1088,7 +1088,7 @@ def linkedin_section(cv):
 
 
 # ─────────────────────────────────────────────────────────── page parts ──
-CSS_V = 24
+CSS_V = 25
 # the menu, in order; { } (pager.js) steps through the same pages with Home in front
 NAV = [("cv.html", "CV"), ("science.html", "Science"), ("history.html", "History"), ("about.html", "About")]
 INDEX = ("site-index.html", "Index")   # last in the site's menu; the archived homepages keep the four above
@@ -1111,7 +1111,7 @@ def site_footer(m):
     email = esc(m.get("email", ""))
     return f'''<footer class="foot">
   <div class="wrap">
-    <p class="meta"><span class="open">Open to correspondence</span> &middot; <a href="mailto:{email}">{email}</a><br>Last updated {esc(m.get("asOf", ""))} &middot; <a href="curious.html">The long way round</a> &middot; <a href="admin.html">Admin</a></p>
+    <p class="meta"><span class="open">Open to correspondence</span> &middot; <a href="mailto:{email}">{email}</a><br>Last updated {esc(m.get("asOf", ""))} &middot; <a href="khyalee/">Khyal<span class="pa" lang="pa">ਖ਼ਿਆਲ</span></a> &middot; <a href="curious.html">The long way round</a> &middot; <a href="admin.html">Admin</a></p>
     <div class="sign-off">
       <p class="couplet" lang="fa" dir="rtl" title="Deg o tegh o fateh o nusrat-i bedirang, yāft az Nānak Gurū Gobind Singh">دیگ و تیغ و فتح و نصرت بیدرنگ<br>یافت از نانک گورو گوبند سنگه</p>
       <p class="pa" lang="pa">ਅਕਾਲ ਸਹਾਇ</p>
@@ -1392,7 +1392,6 @@ def build_index(cv):
   <div class="reach">
     <p><a href="mailto:{email}">{email}</a></p>
     <p class="links"><a href="cv/cv.pdf">CV, PDF</a><a href="{esc(m.get("linkedin", ""))}">LinkedIn</a><a href="{ORCID}">ORCID</a><a href="{SCHOLAR}">Scholar</a></p>
-    <p class="links"><a href="khyalee/">Khyal<span class="pa" lang="pa">ਖ਼ਿਆਲ</span></a></p>
     <p class="how"><span class="swatch"></span>Anything highlighted opens here.</p>
   </div>
 '''

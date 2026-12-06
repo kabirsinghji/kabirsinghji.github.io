@@ -587,6 +587,7 @@ html.paging .pager-veil { opacity: 1; transform: translate(-50%, -50%) scale(1);
 .foot .open { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); }
 .foot .open::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); }
 .foot .meta a { color: inherit; }
+.foot .meta .pa { margin-left: .4rem; font-size: 1em; color: inherit; }   /* Khyal's name, in the line of links */
 .foot .meta button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* ---------- label-and-rows sections (home, CV, curious) ---------- */
@@ -666,7 +667,6 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 .reach a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); text-underline-offset: 4px; }
 .reach a:hover { color: var(--soft); }
 .reach .links { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; }
-.reach .pa { margin-left: .4rem; font-family: var(--pa); font-size: 1rem; }
 .reach .how { display: flex; align-items: center; gap: .5rem; margin-top: 1.4rem; color: var(--soft); }
 .reach .swatch { flex: none; width: 1.5rem; height: .8rem; border-radius: .1em; background: var(--hl); }
 .home-d { --pad: clamp(1.2rem, 3.5vw, 3.4rem); }
