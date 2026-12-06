@@ -1392,7 +1392,6 @@ def build_index(cv):
   <div class="reach">
     <p><a href="mailto:{email}">{email}</a></p>
     <p class="links"><a href="cv/cv.pdf">CV, PDF</a><a href="{esc(m.get("linkedin", ""))}">LinkedIn</a><a href="{ORCID}">ORCID</a><a href="{SCHOLAR}">Scholar</a></p>
-    <p class="links"><a href="khyalee/">Khyal<span class="pa" lang="pa">ਖ਼ਿਆਲ</span></a></p>
     <p class="how"><span class="swatch"></span>Anything highlighted opens here.</p>
   </div>
 '''

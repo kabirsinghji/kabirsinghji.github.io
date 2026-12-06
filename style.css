@@ -667,7 +667,6 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 .reach a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); text-underline-offset: 4px; }
 .reach a:hover { color: var(--soft); }
 .reach .links { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; }
-.reach .pa { margin-left: .4rem; font-family: var(--pa); font-size: 1rem; }
 .reach .how { display: flex; align-items: center; gap: .5rem; margin-top: 1.4rem; color: var(--soft); }
 .reach .swatch { flex: none; width: 1.5rem; height: .8rem; border-radius: .1em; background: var(--hl); }
 .home-d { --pad: clamp(1.2rem, 3.5vw, 3.4rem); }
