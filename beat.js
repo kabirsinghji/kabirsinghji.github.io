@@ -1,9 +1,9 @@
 /* The beat: the cursor draws a heartbeat. Behind it runs an ECG trace that follows its path and
    fades over a second and a half, and a small monitor travels with it showing the rate, which
-   climbs the faster you move and settles when you stop. Rest the cursor and the monitor parks beside it;
-   click it then to send it away. Leave it resting and the heart gives out: the rate falls to 0, the
-   trace goes flat and the monitor fades away, until the cursor moves again. The switch in the
-   footer (added here on every page) brings it back; the choice is remembered. Only for a mouse or
+   climbs the faster you move. Rest the cursor and the monitor parks beside it; click it then to send
+   it away. From the moment the cursor stops, the rate falls by a steady 6 a second; at 0 the trace
+   goes flat, the monitor fades away and the heartbeat is off for good, as if sent away. The switch
+   in the footer (added here on every page) brings it back; the choice is remembered. Only for a mouse or
    trackpad, never for touch; off by default for anyone who asks their device for reduced motion. */
 (function () {
   'use strict';
@@ -30,7 +30,7 @@
 
   var chip, cv, g, bpm, W = 52, H = 18, dpr = Math.min(2, window.devicePixelRatio || 1);
   var x = -100, y = -100, vx = 0, vy = 0, px = -100, py = -100, lastMove = 0, speed = 0, parked = false, seen = false;
-  var REST = 3, FALL = 6, zeroAt = 0;
+  var FALL = 6, zeroAt = 0;
   var hr = 64, phase = 0, acc = 0, col = [], head = 0, raf = 0, last = 0, shown = '';
   var tr, tg, drawn = false, trail = [], arc = 0, LIFE = 1.5, BEAT = 130, AMP = 30, tw = 0, th = 0;
   for (var i = 0; i < W; i++) col.push(0);
@@ -109,11 +109,12 @@
     }
     chip.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
     chip.classList.toggle('is-parked', parked);
-    // the rate follows how fast the cursor travels: one beat per 130 px; up quickly, down slowly.
-    // After 3 s at rest the heart gives out: the rate falls by 6 a second to 0 and the beats shrink to nothing.
-    var target = still < .15 ? Math.max(64, Math.min(178, speed / 130 * 60)) : 64;
-    if (still > REST) hr = Math.max(0, hr - dt * FALL);
-    else hr += (target - hr) * Math.min(1, dt * (target > hr ? 3 : .5));
+    // while the cursor moves, the rate follows how fast it travels: one beat per 130 px; up quickly, down slowly.
+    // Once it stops, the rate falls by a steady 6 a second all the way to 0, and below 30 the beats shrink to nothing.
+    if (still < .15) {
+      var target = Math.max(64, Math.min(178, speed / 130 * 60));
+      hr += (target - hr) * Math.min(1, dt * (target > hr ? 3 : .5));
+    } else hr = Math.max(0, hr - dt * FALL);
     // a sweep at 60 px/s, each column the loudest point of its slice of the beat
     var per = hr / 60 / 60;
     acc += dt * 60;
@@ -134,12 +135,13 @@
     g.stroke();
     var txt = Math.round(hr) + '';
     if (txt !== shown) { bpm.textContent = txt; shown = txt; }
-    // a moment of flat line at 0, then the monitor fades away and stops drawing until the cursor moves again
+    // a moment of flat line at 0, then the monitor fades away and the heartbeat switches itself off, on every page
     if (hr > 0) zeroAt = now;
     var out = now - zeroAt > 1.5;
     chip.classList.toggle('is-out', out);
     drawTrail(now);
-    if (!document.hidden && !out) raf = requestAnimationFrame(frame);
+    if (out) set(false);
+    else if (!document.hidden) raf = requestAnimationFrame(frame);
   }
 
   function move(e) {
@@ -161,6 +163,7 @@
 
   function set(v) {
     on = v;
+    if (v) hr = 64;                                  // switched back on: a fresh heart
     try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (e) {}
     if (chip) { chip.classList.toggle('is-on', v && seen); if (!v) { parked = false; trail = []; tg.clearRect(0, 0, tw, th); } }
     [].forEach.call(document.querySelectorAll('.beat-toggle'), function (b) { b.setAttribute('aria-pressed', v ? 'true' : 'false'); });
