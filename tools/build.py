@@ -1121,7 +1121,7 @@ def site_footer(m):
 
 
 # every page in the text-first design opens the same way
-BEAT_JS_V = 2
+BEAT_JS_V = 3
 FONT_PRELOAD = ('<link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
                 '<link rel="preload" href="fonts/newsreader-latin-var.woff2" as="font" type="font/woff2" crossorigin>')
 

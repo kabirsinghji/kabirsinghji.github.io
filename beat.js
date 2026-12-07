@@ -1,9 +1,10 @@
 /* The beat: the cursor draws a heartbeat. Behind it runs an ECG trace that follows its path and
    fades over a second and a half, and a small monitor travels with it showing the rate, which
    climbs the faster you move and settles when you stop. Rest the cursor and the monitor parks beside it;
-   click it then to send it away. The switch in the footer (added here on every page) brings it
-   back; the choice is remembered. Only for a mouse or trackpad, never for touch; off by default
-   for anyone who asks their device for reduced motion. */
+   click it then to send it away. Leave it resting and the heart gives out: the rate falls to 0, the
+   trace goes flat and the monitor fades away, until the cursor moves again. The switch in the
+   footer (added here on every page) brings it back; the choice is remembered. Only for a mouse or
+   trackpad, never for touch; off by default for anyone who asks their device for reduced motion. */
 (function () {
   'use strict';
   if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -18,6 +19,7 @@
     'font:600 11px/1 "IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;box-shadow:0 6px 18px -8px rgba(35,29,24,.45);' +
     'pointer-events:none;cursor:pointer;opacity:0;transition:opacity .25s,border-color .2s;will-change:transform}' +
     '.beat.is-on{opacity:.96}.beat.is-parked{pointer-events:auto}.beat.is-parked:hover{border-color:var(--gold,#A83A22)}' +
+    '.beat.is-out{opacity:0;pointer-events:none;transition:opacity 1.2s}' +
     '.beat canvas{display:block;width:52px;height:18px}' +
     '.beat-trail{position:fixed;inset:0;z-index:39;width:100vw;height:100vh;pointer-events:none}' +
     '@media print{.beat-trail{display:none!important}}' +
@@ -28,6 +30,7 @@
 
   var chip, cv, g, bpm, W = 52, H = 18, dpr = Math.min(2, window.devicePixelRatio || 1);
   var x = -100, y = -100, vx = 0, vy = 0, px = -100, py = -100, lastMove = 0, speed = 0, parked = false, seen = false;
+  var REST = 3, FALL = 6, zeroAt = 0;
   var hr = 64, phase = 0, acc = 0, col = [], head = 0, raf = 0, last = 0, shown = '';
   var tr, tg, drawn = false, trail = [], arc = 0, LIFE = 1.5, BEAT = 130, AMP = 30, tw = 0, th = 0;
   for (var i = 0; i < W; i++) col.push(0);
@@ -106,9 +109,11 @@
     }
     chip.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
     chip.classList.toggle('is-parked', parked);
-    // the rate follows how fast the cursor travels: one beat per 130 px; up quickly, down slowly
+    // the rate follows how fast the cursor travels: one beat per 130 px; up quickly, down slowly.
+    // After 3 s at rest the heart gives out: the rate falls by 6 a second to 0 and the beats shrink to nothing.
     var target = still < .15 ? Math.max(64, Math.min(178, speed / 130 * 60)) : 64;
-    hr += (target - hr) * Math.min(1, dt * (target > hr ? 3 : .5));
+    if (still > REST) hr = Math.max(0, hr - dt * FALL);
+    else hr += (target - hr) * Math.min(1, dt * (target > hr ? 3 : .5));
     // a sweep at 60 px/s, each column the loudest point of its slice of the beat
     var per = hr / 60 / 60;
     acc += dt * 60;
@@ -117,7 +122,7 @@
       var best = 0;
       for (var s = 0; s < 4; s++) { var v = wave((phase + per * s / 4) % 1); if (Math.abs(v) > Math.abs(best)) best = v; }
       phase = (phase + per) % 1;
-      head = (head + 1) % W; col[head] = best;
+      head = (head + 1) % W; col[head] = best * Math.min(1, hr / 30);
     }
     g.clearRect(0, 0, W, H);
     g.strokeStyle = getComputedStyle(chip).color; g.lineWidth = 1.3; g.lineJoin = 'round';
@@ -129,8 +134,12 @@
     g.stroke();
     var txt = Math.round(hr) + '';
     if (txt !== shown) { bpm.textContent = txt; shown = txt; }
+    // a moment of flat line at 0, then the monitor fades away and stops drawing until the cursor moves again
+    if (hr > 0) zeroAt = now;
+    var out = now - zeroAt > 1.5;
+    chip.classList.toggle('is-out', out);
     drawTrail(now);
-    if (!document.hidden) raf = requestAnimationFrame(frame);
+    if (!document.hidden && !out) raf = requestAnimationFrame(frame);
   }
 
   function move(e) {
