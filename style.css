@@ -32,12 +32,15 @@
   unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF; }
 
 /* ---------- Tokens ---------- */
+/* Cambridge colours, from the University's palette: Cambridge dark blue text on white, Cambridge indigo for links
+   and science, heritage Cambridge blue for the highlighter, dark crest red as the second ink; in the dark, slate
+   with heritage blue and warm crest. */
 :root {
-  --bg: #F4EFE6; --surface: #FAF7F1; --ink: #231D18; --soft: #5D544A; --faint: #8A7F72; --rule: #DDD3C3;
-  --sky: #2B48C8; --sky-t: #DCE3FF; --gold: #A83A22; --gold-t: #F5DDD3; --ok: #2F7D4F;
+  --bg: #FFFFFF; --surface: #F6F7F8; --ink: #133844; --soft: #506C75; --faint: #84989E; --rule: #D5DBDD;
+  --sky: #5366E0; --sky-t: #E7EAFB; --gold: #DD3025; --gold-t: #FAE2E0; --ok: #2F7D4F;
   /* molecule colours follow the paper's figure: light chain blue, heavy chain red, peptide green */
   --chain-l: #8EA3D6; --chain-h: #CC8784; --pep: #2C7A4C; --pep-t: #E2F0E7; --atom-n: #486CBE; --atom-o: #BE463E;
-  --grid: rgba(35, 29, 24, .06);
+  --grid: rgba(19, 56, 68, .06);
   --display: "EB Garamond 12", Georgia, serif;
   --sans: "IBM Plex Mono", ui-monospace, monospace;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -48,18 +51,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #16130F; --surface: #1E1A15; --ink: #EEE7DA; --soft: #B4A999; --faint: #85796A; --rule: #3A3229;
-    --sky: #9DB0FF; --sky-t: #1E2547; --gold: #F0957C; --gold-t: #3A211A; --ok: #7FCB9E;
+    --bg: #232830; --surface: #2B3038; --ink: #ECEEF1; --soft: #B8BBBF; --faint: #8C8F94; --rule: #474C53;
+    --sky: #A3C1AD; --sky-t: #353D42; --gold: #FFC392; --gold-t: #423E3E; --ok: #7FCB9E;
     --chain-l: #4B64A6; --chain-h: #9C5250; --pep: #7FCB9E; --pep-t: #152A20; --atom-n: #93AEEF; --atom-o: #EE918B;
-    --grid: rgba(238, 231, 218, .05);
+    --grid: rgba(236, 238, 241, .05);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #16130F; --surface: #1E1A15; --ink: #EEE7DA; --soft: #B4A999; --faint: #85796A; --rule: #3A3229;
-  --sky: #9DB0FF; --sky-t: #1E2547; --gold: #F0957C; --gold-t: #3A211A; --ok: #7FCB9E;
+  --bg: #232830; --surface: #2B3038; --ink: #ECEEF1; --soft: #B8BBBF; --faint: #8C8F94; --rule: #474C53;
+  --sky: #A3C1AD; --sky-t: #353D42; --gold: #FFC392; --gold-t: #423E3E; --ok: #7FCB9E;
   --chain-l: #4B64A6; --chain-h: #9C5250; --pep: #7FCB9E; --pep-t: #152A20; --atom-n: #93AEEF; --atom-o: #EE918B;
-  --grid: rgba(238, 231, 218, .05);
+  --grid: rgba(236, 238, 241, .05);
   color-scheme: dark;
 }
 /* the archived Diptych homepage (home-diptych.html) keeps the palette and type it was designed with */
@@ -1013,11 +1016,7 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
    The highlighter is blue, green or purple, or a colour of their own. Their own page and text colours
    replace --bg and --ink, and everything between the two is mixed from them, the second ink included
    (--gold: what a word turns when pointed at). */
-:root { --hl-l: #C9D5FF; --hl-d: #9DB0FF; --hl: var(--hl-l); }
-:root[data-hl="green"] { --hl-l: #BFE5C4; --hl-d: #8FD6A3; }
-:root[data-hl="purple"] { --hl-l: #DCCDF7; --hl-d: #C8ACF5; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl: var(--hl-d); } }
-:root[data-theme="dark"] { --hl: var(--hl-d); }
+:root { --hl: #A3C1AD; }   /* the highlighter: heritage Cambridge blue, light and dark; a visitor's own replaces it (theme.js) */
 :root[data-palette] {
   --surface: color-mix(in srgb, var(--ink) 4%, var(--bg)); --soft: color-mix(in srgb, var(--ink) 74%, var(--bg)); --faint: color-mix(in srgb, var(--ink) 52%, var(--bg));
   --rule: color-mix(in srgb, var(--ink) 18%, var(--bg)); --grid: color-mix(in srgb, var(--ink) 6%, transparent);
@@ -1030,8 +1029,7 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 .colours p:first-child { margin-top: 0; }
 .colours .row { display: flex; flex-wrap: wrap; gap: .35rem; }
 .colours button { padding: .3rem .6rem; border: 1px solid var(--rule); border-radius: 4px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
-.colours button:hover, .colours button[aria-pressed="true"] { border-color: var(--ink); }
-.colours .dot { width: 1.8rem; height: 1.8rem; padding: 0; border-radius: 50%; }
+.colours button:hover { border-color: var(--ink); }
 .colours label { display: grid; grid-template-columns: minmax(0, 1fr) 2.2rem 5.4rem; align-items: center; gap: .4rem; margin-top: .35rem; }
 .colours input { height: 1.7rem; border: 1px solid var(--rule); border-radius: 4px; background: none; color: var(--ink); font: inherit; }
 .colours input[type="color"] { width: 100%; padding: 1px; cursor: pointer; }
