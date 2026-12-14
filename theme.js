@@ -1,7 +1,7 @@
 /* Light/dark switch, and the colours a visitor picks. Until the visitor chooses, the site follows the
    device setting; the switch saves an explicit choice (localStorage) that every page honours, and the
-   colours panel beside it saves a palette: a highlighter (blue, green, purple or a hex of their own)
-   and, if they like, their own page and text colours, from which style.css mixes everything between.
+   colours panel beside it saves a palette of their own as hex codes: a highlighter and, if they like,
+   page and text colours, from which style.css mixes everything between.
    Loaded in <head> without defer so a saved choice applies before the first paint. Pages that draw
    with theme colours listen for 'themechange'. The magnifier beside the two opens the search (search.js,
    loaded the first time it is needed). */
@@ -22,7 +22,7 @@
   function paint() {
     var s = root.style, t = saved(KEY);
     ['--bg', '--ink', '--accent', '--hl'].forEach(function (k) { s.removeProperty(k); });
-    root.removeAttribute('data-palette'); root.removeAttribute('data-hl');
+    root.removeAttribute('data-palette');
     if (own()) {   /* their page colour decides whether the rest of the site dresses for light or dark */
       s.setProperty('--bg', pal.bg); s.setProperty('--ink', pal.ink);
       if (hex(pal.accent)) s.setProperty('--accent', pal.accent);
@@ -31,7 +31,6 @@
     } else if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
     else root.removeAttribute('data-theme');
     if (hex(pal.hl)) s.setProperty('--hl', pal.hl);
-    else if (pal.hl) root.setAttribute('data-hl', pal.hl);
   }
   paint();
 
@@ -43,8 +42,6 @@
   var SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
   var INKS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="9.2" r="5.4"/><circle cx="14.8" cy="14.8" r="5.4"/></svg>';
   var GLASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.3"/><path d="M15.3 15.3l5.2 5.2"/></svg>';
-  var HL = [['blue', '#C9D5FF'], ['green', '#BFE5C4'], ['purple', '#DCCDF7']];
-  var WHITE_AND_BLUE = { bg: '#FFFFFF', ink: '#1B2CA0', accent: '#A85A00' };
 
   document.addEventListener('DOMContentLoaded', function () {
     var host = document.querySelector('.top .nav, .bar');
@@ -80,9 +77,6 @@
         if (c !== skip) c.value = v;
         if (h !== skip) h.value = v.toUpperCase();
       });
-      panel.querySelector('[data-set="paper"]').setAttribute('aria-pressed', !own());
-      panel.querySelector('[data-set="blue"]').setAttribute('aria-pressed', own() && pal.bg.toUpperCase() === WHITE_AND_BLUE.bg && pal.ink.toUpperCase() === WHITE_AND_BLUE.ink);
-      HL.forEach(function (x) { panel.querySelector('[data-hl="' + x[0] + '"]').setAttribute('aria-pressed', (pal.hl || 'blue') === x[0]); });
     }
     function set(k, v, from) {
       if (k === 'hl') pal.hl = v;
@@ -96,19 +90,13 @@
       panel = document.createElement('div');
       panel.className = 'colours'; panel.id = 'colours';
       panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Colours');
-      panel.innerHTML = '<p>Page</p><div class="row"><button type="button" data-set="paper">Paper</button><button type="button" data-set="blue">White and blue</button></div>' +
-        '<p>Highlight</p><div class="row">' + HL.map(function (x) { return '<button type="button" class="dot" data-hl="' + x[0] + '" title="' + x[0] + '" aria-label="' + x[0] + ' highlight" style="background:' + x[1] + '"></button>'; }).join('') + '</div>' +
-        '<p>Your own, as a hex code</p>' + [['bg', 'Page'], ['ink', 'Text'], ['hl', 'Highlight']].map(function (f) {
+      panel.innerHTML = '<p>Your own, as a hex code</p>' + [['bg', 'Page'], ['ink', 'Text'], ['hl', 'Highlight']].map(function (f) {
           return '<label>' + f[1] + '<input type="color" data-c="' + f[0] + '" aria-label="' + f[1] + ' colour"><input type="text" data-h="' + f[0] + '" maxlength="7" spellcheck="false" autocomplete="off" aria-label="' + f[1] + ' colour as a hex code"></label>';
         }).join('') + '<div class="row" style="margin-top:.9rem"><button type="button" data-set="reset">Back to the site’s own colours</button></div>';
       panel.addEventListener('click', function (ev) {
-        var b = ev.target.closest('button');
+        var b = ev.target.closest('[data-set="reset"]');
         if (!b) return;
-        var to = b.getAttribute('data-set');
-        if (b.hasAttribute('data-hl')) { pal.hl = b.getAttribute('data-hl'); if (pal.hl === 'blue') delete pal.hl; }
-        else if (to === 'blue') { pal.bg = WHITE_AND_BLUE.bg; pal.ink = WHITE_AND_BLUE.ink; pal.accent = WHITE_AND_BLUE.accent; }
-        else if (to === 'paper') { delete pal.bg; delete pal.ink; delete pal.accent; }
-        else if (to === 'reset') pal = {};
+        pal = {};
         changed(); paintBtn(); fill();
       });
       panel.addEventListener('input', function (ev) {
