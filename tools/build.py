@@ -2082,6 +2082,11 @@ def build_landscape(cv):
 MAIL_RE = re.compile(r"([A-Za-z0-9][A-Za-z0-9._+-]*)@([A-Za-z0-9-]+)\.([A-Za-z.]+)")
 
 
+# GoatCounter counts visits to every public page, without cookies; the numbers (pages, referrers, countries) are on
+# kabirsinghji.goatcounter.com. The admin is left out so editing the site doesn't count as visits.
+COUNTER = '<script data-goatcounter="https://kabirsinghji.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+
+
 def hide_mail(text):
     text = re.sub(r'href="mailto:([^@"]+)@([^".]+)\.([^"]+)"', r'href="#" data-u="\1" data-d="\2" data-t="\3"', text)
     return MAIL_RE.sub(lambda m: "%s [%s] %s [%s] %s" % ((m.group(1), "AT", m.group(2), "DOT", m.group(3)) if m.group(0).isupper()
@@ -2123,7 +2128,7 @@ def main():
                "home-pdb.html": build_pdb(cv), "home-landscape.html": build_landscape(cv)})
     for rel, text in outputs.items():
         if rel.endswith(".html"):
-            text = hide_mail(text)
+            text = hide_mail(text).replace("</body>", COUNTER + "\n</body>", 1)
         with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as f:
             f.write(text)
         print("wrote", rel)
