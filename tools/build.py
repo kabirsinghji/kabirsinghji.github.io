@@ -1088,7 +1088,7 @@ def linkedin_section(cv):
 
 
 # ─────────────────────────────────────────────────────────── page parts ──
-CSS_V = 27
+CSS_V = 28
 # the menu, in order; { } (pager.js) steps through the same pages with Home in front
 NAV = [("cv.html", "CV"), ("science.html", "Science"), ("history.html", "History"), ("about.html", "About")]
 INDEX = ("site-index.html", "Index")   # last in the site's menu; the archived homepages keep the four above
@@ -1146,8 +1146,8 @@ def page_head(title, canonical, desc, extra="", top=""):
 {FONT_PRELOAD}
 <link rel="stylesheet" href="style.css?v={CSS_V}">
 <script src="theme.js?v=5"></script>
-<script src="peek.js?v=9" defer></script>
-<script src="pager.js?v=1" defer></script>
+<script src="peek.js?v=10" defer></script>
+<script src="pager.js?v=2" defer></script>
 <script src="beat.js?v={BEAT_JS_V}" defer></script>{extra}'''
 
 
@@ -1224,8 +1224,8 @@ def build_diptych(cv):
 <link rel="preload" href="fonts/hanken-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={CSS_V}">
 <script src="theme.js?v=5"></script>
-<script src="peek.js?v=9" defer></script>
-<script src="pager.js?v=1" defer></script>
+<script src="peek.js?v=10" defer></script>
+<script src="pager.js?v=2" defer></script>
 <script src="beat.js?v={BEAT_JS_V}" defer></script>
 <script type="application/ld+json">
 {{
@@ -1653,7 +1653,7 @@ def build_curious(cv):
 # home.js picks one per visit, or the one the visitor kept. All five read the same cv.json, so a
 # save in admin.html updates every design. home.css styles these four; style.css everything else.
 HOME_JS_V = 3
-HOME_CSS_V = 1
+HOME_CSS_V = 2
 # arrival.js plays a short welcome on a visitor's first arrival (arrival/: the procession and the fold)
 ARRIVAL_JS_V = 9
 ORCID = "https://orcid.org/0009-0002-5159-5879"
@@ -1678,7 +1678,7 @@ def design_page(design, body_class, body):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="home.css?v={HOME_CSS_V}">
-<script src="peek.js?v=9" defer></script>
+<script src="peek.js?v=10" defer></script>
 </head>
 <body class="{body_class}">
 {body}

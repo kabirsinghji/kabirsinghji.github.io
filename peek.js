@@ -56,8 +56,8 @@
     function leave(wasCaught) {
       if (done) return; done = true;
       clearTimeout(timer);
-      img.classList.remove('is-in');
-      if (wasCaught) img.classList.add('is-caught');
+      if (wasCaught) img.classList.add('is-caught');   /* fades where it was caught */
+      else img.classList.remove('is-in');
       setTimeout(function () { img.remove(); }, 600);
       current = null;
       if (wasCaught) { score(); appear(); }          /* next one right away */
