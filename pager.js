@@ -1,7 +1,7 @@
 /* { and } step through the main pages in menu order and round again: Home, CV, Science,
    History, About (the history subpages count as History). Pointing at one, or focusing it,
    fades the page and shows a rosette with where it goes. With nothing focused, the left and
-   right arrow keys do the same. Without hover (phones, tablets) the pair sits under the menu
+   right arrow keys go there at once, with no rosette and no crossfade. Without hover (phones, tablets) the pair sits under the menu
    with the page names, and a tap shows the rosette for a moment before going. */
 (function () {
   'use strict';
@@ -51,6 +51,11 @@
     setTimeout(function () { location.href = to[0]; }, 380);
   }
 
+  function jump(to) {
+    window.addEventListener('pageswap', function (e) { if (e.viewTransition) e.viewTransition.skipTransition(); }, { once: true });
+    location.href = to[0];
+  }
+
   [['prev', prev, '{'], ['next', next, '}']].forEach(function (x) {
     var a = document.createElement('a');
     a.className = 'pager pager--' + x[0];
@@ -74,8 +79,8 @@
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
     var t = document.activeElement;
     if (t && t !== document.body && t !== root) return;      /* a focused control keeps its arrow keys */
-    if (e.key === 'ArrowLeft') go('prev');
-    else if (e.key === 'ArrowRight') go('next');
+    if (e.key === 'ArrowLeft') jump(prev);
+    else if (e.key === 'ArrowRight') jump(next);
   });
   window.addEventListener('pageshow', hide);                 /* coming back with the browser's Back button */
 })();

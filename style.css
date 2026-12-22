@@ -306,7 +306,7 @@ ul.plain li { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
 .topic-go { margin-top: auto; font-weight: 600; font-size: .9rem; color: var(--gold); }
 
 .pinned { display: block; width: 100%; height: auto; border: 6px solid var(--surface); border-radius: 4px; box-shadow: 0 2px 14px rgba(20, 22, 26, .18); transform: rotate(-2.5deg); transition: transform .3s ease; }
-.pinned:hover { transform: rotate(0); }
+@media (hover: hover) and (pointer: fine) { .pinned:hover { transform: rotate(0); } }
 
 .mascot { float: right; position: relative; display: block; width: 9rem; margin: .2rem 0 1rem 1.6rem; cursor: pointer; }
 .mascot-body { display: block; width: 100%; height: auto; }
@@ -378,7 +378,7 @@ ul.plain li { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
 .popup--left.is-in { transform: translateX(-42%) rotate(6deg); }
 .popup--right { right: 0; transform: translateX(110%) rotate(-6deg); transform-origin: bottom right; }
 .popup--right.is-in { transform: translateX(42%) rotate(-6deg); }
-.popup.is-caught { transition-duration: .3s; transform: scale(0); }
+.popup.is-caught { opacity: 0; scale: .9; transition: opacity .2s ease, scale .2s cubic-bezier(.23, 1, .32, 1); }
 .catch-count { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 31; display: flex; align-items: baseline; gap: .55rem;
   padding: .4rem .8rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--bg); font-size: .82rem; color: var(--ink); }
 .catch-count a { color: var(--sky); text-decoration: none; }
@@ -514,17 +514,17 @@ ul.plain li { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
    shows a manuscript rosette with where it goes. Without hover the pair sits under the menu. */
 .pager-row { height: 0; }
 .pager { position: fixed; top: 50%; z-index: 30; display: flex; align-items: center; gap: .35rem; padding: 1rem .55rem; transform: translateY(-50%);
-  color: var(--soft); text-decoration: none; transition: color .3s ease; }
+  color: var(--soft); text-decoration: none; transition: color .2s ease; }
 .pager--prev { left: .15rem; }
 .pager--next { right: .15rem; }
 .pager:hover, .pager:focus-visible { color: var(--gold); }
 .pager:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
 .pager-b { font-family: var(--display); font-weight: 300; font-size: 4.6rem; line-height: .8; }
 .pager-n { display: none; font-size: .86rem; }
-body > * { transition: opacity .35s ease; }
+body > * { transition: opacity .2s ease; }
 html.paging body > *:not(.pager-row):not(.pager-veil) { opacity: .08; }
 .pager-veil { position: fixed; left: 50%; top: 50%; z-index: 29; display: flex; flex-direction: column; align-items: center; gap: .75rem; text-align: center;
-  pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.92); transition: opacity .35s ease, transform .5s cubic-bezier(.2, .7, .2, 1); }
+  pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.95); transition: opacity .2s ease, transform .25s var(--ease-out); }
 html.paging .pager-veil { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .pager-veil svg { display: block; width: 8.5rem; height: 8.5rem; }
 .ro-out { fill: var(--gold-t); stroke: var(--gold); stroke-width: 1.1; stroke-linejoin: round; }
@@ -799,8 +799,8 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 /* ---------- Curious: the homepage shelf ---------- */
 .shelf { display: flex; gap: .5rem; height: 19rem; border-bottom: 3px solid var(--ink); }
 .book { position: relative; flex: 0 0 3.4rem; min-width: 0; overflow: hidden; border: 1px solid rgba(0, 0, 0, .25); border-bottom: 0; box-shadow: inset -6px 0 12px -8px rgba(0, 0, 0, .45); background: var(--bk); color: var(--bf);
-  transition: flex-basis .45s cubic-bezier(.16, 1, .3, 1), transform .2s ease; }
-.book:hover { transform: translateY(-6px); }
+  transition: flex-basis .3s cubic-bezier(.16, 1, .3, 1), transform .2s ease; }
+@media (hover: hover) and (pointer: fine) { .book:not(.is-open):hover { transform: translateY(-6px); } }
 .book.is-open { flex: 1 1 auto; transform: none; }
 .book-spine { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .book-spine .n { position: absolute; top: .8rem; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: .68rem; opacity: .75; }
@@ -826,9 +826,11 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .cardx { display: block; overflow: hidden; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none;
   transition: transform .25s cubic-bezier(.16, 1, .3, 1), box-shadow .25s, border-color .25s; }
-.cardx:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(35, 29, 24, .35); border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
-.cardx img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
-.cardx:hover img { transform: scale(1.04); }
+.cardx img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .cardx:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(35, 29, 24, .35); border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+  .cardx:hover img { transform: scale(1.04); }
+}
 .cardx .b { display: block; padding: .9rem 1rem 1rem; }
 .cardx .n { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .7rem; color: var(--soft); }
 .cardx .t { display: block; margin-top: .4rem; font-family: var(--mono); font-weight: 600; }
@@ -1009,8 +1011,8 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 :root:not([data-home]) .nav a[href="history.html"] { view-transition-name: h-history; }
 :root:not([data-home]) .nav a[href="about.html"] { view-transition-name: h-about; }
 :root:not([data-home]) .nav a[href="site-index.html"] { view-transition-name: h-index; }
-::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+::view-transition-group(*) { animation-duration: .3s; animation-timing-function: var(--ease-out); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
 
 /* ---------- colours a visitor picks (theme.js) ----------
    The highlighter is blue, green or purple, or a colour of their own. Their own page and text colours
@@ -1072,3 +1074,19 @@ a.d-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 .e i { color: var(--gold); }
 .e .plain { font-family: var(--mono); font-size: .7rem; color: var(--soft); }
 @media (max-width: 760px) { .ix { grid-template-columns: 1fr; } .ix-find { position: static; } .ix-list { columns: 1; } .e { font-size: 1.08rem; padding-block: .22rem; } }
+
+/* ---------- how things answer (after Emil Kowalski's design engineering notes) ----------
+   Quick and quiet: a button gives a little when pressed, a panel opens out of the button that asked for it, and what
+   opens in place fades in. Closing is at once. Nothing here runs for anyone who has asked for less motion. */
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .theme-toggle, .pill, .d-btn, .d-toggle, .d-open-all, .dock-controls button, .pr-sw, .pr-chip, .pr-play, .pr-x, .shelf-bar button, .colours button, .fig-btn { transition: scale .16s var(--ease-out); }
+  :is(.theme-toggle, .pill, .d-btn, .d-toggle, .d-open-all, .dock-controls button, .pr-sw, .pr-chip, .pr-play, .pr-x, .shelf-bar button, .colours button, .fig-btn):active { scale: .97; }
+  .search, .colours { transform-origin: top right; transition: opacity .16s var(--ease-out), scale .16s var(--ease-out); }
+  .m, .cv-panels > section.is-on, .sx-panels > section.is-on, .book.is-open .book-cover, .d-more { transition: opacity .2s ease; }
+  .d-more[hidden] { opacity: 0; }
+  @starting-style {
+    .search, .colours { opacity: 0; scale: .97; }
+    .m, .cv-panels > section.is-on, .sx-panels > section.is-on, .book.is-open .book-cover { opacity: 0; }
+  }
+}
